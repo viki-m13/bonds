@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The QQQ Contribution Cheat Sheet</title>
+<meta name="description" content="Any contribution amount, the worst cases and how long they took to heal, lump sum vs contributing, and 156 years of crashes — all measured, none of it promised.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>">
+<style>
+:root{
+  --bg:#0b0f14; --bg2:#0e141b; --card:#121a23; --card2:#151e28; --line:#1f2933; --line2:#2a3644;
+  --ink:#e8eef5; --mut:#93a0af; --dim:#5d6a79;
+  --red:#ff6b6b; --green:#2fd6a3; --gold:#f0b429; --blue:#6ea8ff; --grey:#64748b;
+  --maxw:900px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+     background:var(--bg);color:var(--ink);line-height:1.62;font-size:16px}
+::selection{background:rgba(240,178,41,.35)}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+/* header */
+header{padding:54px 0 26px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+h1{font-size:clamp(30px,5.6vw,50px);font-weight:800;letter-spacing:-1.3px;line-height:1.08}
+h1 span{color:var(--green)}
+.sub{margin-top:14px;font-size:clamp(15px,2.2vw,18px);color:var(--mut);max-width:680px}
+.sub b{color:var(--ink)}
+
+/* sections */
+section{padding:52px 0 8px;scroll-margin-top:16px}
+h2{font-size:clamp(22px,3.6vw,31px);font-weight:800;letter-spacing:-.7px;line-height:1.14;margin-bottom:10px}
+h3{font-size:17px;margin:30px 0 8px;color:var(--ink);font-weight:700}
+.kick{font-size:11.5px;font-weight:800;letter-spacing:2.2px;text-transform:uppercase;color:var(--gold);margin-bottom:11px}
+.kick .kn{color:var(--dim);margin-right:9px}
+p{margin:12px 0;color:var(--mut)}
+p b{color:var(--ink)}
+ul{margin:10px 0 10px 20px;color:var(--mut)}li{margin:7px 0}
+.lede{font-size:clamp(15px,2.1vw,18px);color:var(--mut);max-width:700px}
+.lede b{color:var(--ink)}
+.note{font-size:13px;color:var(--dim);line-height:1.6}
+.sep{height:1px;background:linear-gradient(90deg,transparent,var(--line2),transparent);margin:46px 0 0}
+
+/* controls */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;margin:22px 0}
+.ctl-lab{font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--dim);margin-bottom:9px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{background:var(--card2);border:1px solid var(--line2);color:var(--mut);border-radius:999px;
+      padding:7px 13px;font-size:14px;font-weight:600;cursor:pointer;transition:.16s;font-family:inherit}
+.chip:hover{border-color:var(--dim);color:var(--ink)}
+.chip.on{background:rgba(47,214,163,.13);border-color:var(--green);color:var(--green)}
+.chip.custom{width:118px;text-align:left}
+.chip.custom input{background:transparent;border:0;color:inherit;font:inherit;width:70px;outline:none}
+.ctl-row{margin-top:15px}
+.ctl-row:first-child{margin-top:0}
+.total-line{margin-top:15px;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--mut)}
+.total-line b{color:var(--ink)}
+
+/* results table */
+.rows{margin:6px 0 0}
+.row{padding:17px 0 15px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.rtop{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.yr{font-size:27px;font-weight:800;letter-spacing:-.6px;white-space:nowrap}
+.yr small{font-size:14px;font-weight:600;color:var(--dim);margin-left:5px}
+.val{font-size:clamp(24px,4.6vw,34px);font-weight:800;color:var(--green);letter-spacing:-.8px;text-align:right}
+.bar{margin-top:11px;height:22px;display:flex;border-radius:6px;overflow:hidden;background:#101722;min-width:34px}
+.b1{background:var(--grey)}.b2{background:var(--green)}
+.meta{margin-top:9px;display:flex;justify-content:space-between;gap:12px;font-size:13.5px;color:var(--dim);flex-wrap:wrap}
+.meta b{color:var(--mut);font-weight:600}
+.legend{display:flex;gap:20px;font-size:13px;color:var(--dim);margin:14px 0 4px;align-items:center;flex-wrap:wrap}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:7px}
+
+/* generic table */
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin:16px 0 6px}
+.tbl{table-layout:auto}
+.tbl th{text-align:left;font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--dim);
+        font-weight:800;padding:0 8px 9px;border-bottom:1px solid var(--line2);line-height:1.35}
+.tbl th:first-child,.tbl td:first-child{padding-left:0}
+.tbl th:last-child,.tbl td:last-child{padding-right:0}
+.tbl td{padding:10px 8px;white-space:nowrap;border-bottom:1px solid var(--line);color:var(--mut);vertical-align:top}
+.tbl td b{color:var(--ink)}
+.tbl .r{text-align:right}
+.tbl tr:hover td{background:rgba(255,255,255,.017)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.scroll .tbl{min-width:100%;width:100%}
+.scroll{scrollbar-width:thin}
+.good{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--gold)}
+
+/* callouts */
+.big{display:flex;gap:18px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
+     border-left:3px solid var(--gold);border-radius:12px;padding:17px 19px;margin:22px 0}
+.big .n{font-size:clamp(26px,5vw,38px);font-weight:800;letter-spacing:-1.2px;line-height:1;white-space:nowrap}
+.big .cap{font-size:14.5px;color:var(--mut);line-height:1.55}
+.big .cap b{color:var(--ink)}
+.big.g{border-left-color:var(--green)} .big.g .n{color:var(--green)}
+.big.r{border-left-color:var(--red)}   .big.r .n{color:var(--red)}
+.big.y .n{color:var(--gold)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 16px}
+.kpi .k{font-size:11.5px;letter-spacing:1.3px;text-transform:uppercase;color:var(--dim);font-weight:800}
+.kpi .v{font-size:clamp(20px,3.6vw,27px);font-weight:800;letter-spacing:-.7px;margin:5px 0 3px}
+.kpi .d{font-size:13px;color:var(--mut);line-height:1.5}
+details{background:var(--card);border:1px solid var(--line);border-radius:11px;margin:11px 0;overflow:hidden}
+summary{cursor:pointer;padding:13px 16px;font-size:14.5px;font-weight:600;color:var(--ink);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"+";color:var(--gold);font-weight:800;margin-right:10px}
+details[open] summary:before{content:"−"}
+details .fa{padding:0 16px 15px;font-size:14px;color:var(--mut);line-height:1.62}
+details .fa b{color:var(--ink)}
+footer{margin-top:54px;padding:26px 0 60px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
+footer a{color:var(--mut)}
+.backlink{display:inline-block;margin-bottom:6px;font-size:14px}
+</style>
+</head><body>
+
+<div class="wrap">
+
+<header>
+  <a class="backlink" href="verdict-story.html#c11">← back to the full story</a>
+  <div class="eyebrow">The cheat sheet</div>
+  <h1>Pick an amount.<br>See <span>every</span> number behind it.</h1>
+  <p class="sub">The same engine that produced the original card, opened up: <b>any contribution amount</b>,
+  <b>the worst cases and how long they took to heal</b>, <b>lump sum versus keeping it up</b>, and
+  <b>156 years of crashes</b> — every one of which the market eventually climbed back out of.
+  Nothing here is a promise. All of it is measured.</p>
+</header>
+
+<!-- ============ 1. THE PLAN ============ -->
+<section id="plan">
+  <div class="kick"><span class="kn">01</span>Your plan, your numbers</div>
+  <h2>How much, how often — and what it turns into.</h2>
+  <p class="lede">Set the contribution. Everything below re-computes from
+  <b id="nsimTxt">20,000</b> simulated futures built by resampling QQQ's own daily history in
+  three-week blocks, so real crashes arrive intact rather than being averaged away.</p>
+
+  <div class="panel">
+    <div class="ctl-row">
+      <div class="ctl-lab">Contribution</div>
+      <div class="chips" id="amtChips"></div>
+    </div>
+    <div class="ctl-row">
+      <div class="ctl-lab">How often</div>
+      <div class="chips" id="freqChips">
+        <button class="chip on" data-f="26">every 2 weeks</button>
+        <button class="chip" data-f="12">monthly</button>
+      </div>
+    </div>
+    <div class="ctl-row">
+      <div class="ctl-lab">Assumed future</div>
+      <div class="chips" id="scenChips">
+        <button class="chip" data-s="hist">history as-is</button>
+        <button class="chip on" data-s="base">−2 pp/yr (base case)</button>
+        <button class="chip" data-s="sober">−4 pp/yr (sober)</button>
+      </div>
+    </div>
+    <div class="total-line" id="totalLine"></div>
+  </div>
+
+  <div class="legend">
+    <span><span class="sw" style="background:var(--grey)"></span>money you put in</span>
+    <span><span class="sw" style="background:var(--green)"></span>growth</span>
+    <span style="color:var(--dim)">bar length = size relative to the 30-year median</span>
+  </div>
+  <div class="rows" id="rows"></div>
+
+  <div class="panel" id="realBox" style="margin-top:22px"></div>
+
+  <p class="note">Why an amount picker instead of six separate simulations: the engine is exactly linear in
+  contribution size — every path's ending wealth is the contribution multiplied by the same growth factor.
+  Doubling the contribution doubles every percentile, precisely. Monthly contributions are converted at the
+  same dollars-per-year; the original study tested both cadences and found the difference negligible.</p>
+  <div class="sep"></div>
+</section>
+
+<!-- ============ 2. WORST CASE ============ -->
+<section id="worst">
+  <div class="kick"><span class="kn">02</span>The bad years, in advance</div>
+  <h2>How far down it goes — and how long it stays there.</h2>
+  <p class="lede">A median is a comfortable number. The path to it is not. These are the drops a contributor
+  on this plan should expect to live through, measured across the same simulated futures.</p>
+
+  <div class="scroll"><table class="tbl" id="ddTbl"></table></div>
+  <p class="note">"Account drop" is the fall in your <i>whole account value</i> from its own high — not the
+  index's fall. It is smaller than the index's crash early on, because most of your money hasn't been
+  contributed yet, and converges toward the index's crash as the account grows.
+  "Underwater" means the account is worth less than the cash you have paid into it.</p>
+
+  <div class="grid2" id="worstKpis"></div>
+
+  <h3>The same thing, but real: every QQQ drop of 20% or more since 1999</h3>
+  <p>Not simulated — these happened. <b>"Back to even"</b> is how long a lump-sum holder who bought at the
+  peak waited to see their money again. <b>"Never below again"</b> is how long someone who started
+  contributing <i>at that peak</i> and never stopped waited before their account passed everything they had
+  paid in and stayed above it — measured forward through <i>whatever came next</i>, which is why a fast crash
+  followed by a slow one (2020, then 2022) reads longer than the crash itself did.</p>
+  <div class="scroll"><table class="tbl" id="qqqDdTbl"></table></div>
+
+  <div class="big r" id="dotcomBox"></div>
+
+  <details><summary>Why the contributor's number is sometimes worse, not better</summary>
+  <div class="fa">Because contributing does not rescue you from a crash — it rescues you from <b>the price you paid
+  before it</b>. When a crash is deep and then over, the contributor wins enormously: their later purchases are
+  made at the bottom. When a crash is followed by a <i>second</i> crash before the account has grown
+  (2000 → 2008 is the textbook case), the contributor keeps adding money that promptly goes underwater again,
+  and the stretch below contributions gets longer, not shorter. Both patterns are in the tables. We show the
+  losing cases because a sheet that only showed the winning ones would be advertising, not measurement.</div></details>
+
+  <details><summary>One honest caution about the "first back to even" column</summary>
+  <div class="fa">An early bounce can lift a young, small account above its contributions for a few weeks before
+  the real damage lands — after the March 2000 peak, a QQQ contributor was briefly above water within
+  <b>2.3 months</b>, and then spent most of the next decade below it. Every "past it" figure on this page is
+  therefore the <b>last</b> time the account was underwater within a 20-year window, not the first time it
+  poked above. The flattering number is the wrong one.</div></details>
+  <div class="sep"></div>
+</section>
+
+<!-- ============ 3. LUMP SUM ============ -->
+<section id="lump">
+  <div class="kick"><span class="kn">03</span>Lump sum vs keeping it up</div>
+  <h2>Investing once and never again is fine — and not the mistake people call it.</h2>
+  <p class="lede">Two fair comparisons, because the honest answer depends entirely on which question you are
+  asking — and the popular answer gets one of them backwards.</p>
+
+  <h3>Question 1 — you already have the whole sum. All at once, or spread out?</h3>
+  <p>Same total dollars, base case. This is the comparison most people mean, and the result is
+  <b>not</b> the one most "just dollar-cost average" advice implies:</p>
+  <div class="scroll"><table class="tbl" id="lumpTbl"></table></div>
+
+  <div class="big y" id="lumpVerdict"></div>
+
+  <p>The mechanism is unglamorous: money invested on day one is invested for the whole horizon, money
+  contributed in year 22 is invested for eight years. <b>If you already hold the cash and you are not going
+  to lose your nerve, putting it in tends to end with more.</b> Saying otherwise would be lying to make
+  contributing sound better than it is.</p>
+
+  <h3>Question 2 — but what does spreading it out actually buy?</h3>
+  <p>A floor, and freedom from the date on the calendar. Measured on QQQ's real history: every possible
+  start date with ten full years ahead of it, the whole sum in on day one versus the same sum spread evenly
+  across those ten years.</p>
+  <div class="scroll"><table class="tbl" id="luckTbl"></table></div>
+  <div class="grid2" id="luckKpis"></div>
+  <p>That is the precise sense in which contributing "increases your odds of success". Not a higher middle —
+  a <b>higher floor</b>, and a result that depends far less on the accident of when you happened to have money.
+  The one-day buyer's outcome ranged over a <b id="luckSpreadA"></b> span depending only on their start date.
+  The contributor's ranged over <b id="luckSpreadB"></b>.</p>
+
+  <h3>Question 3 — the actual question: invest once and stop, or keep going?</h3>
+  <p id="expBintro"></p>
+  <div class="scroll"><table class="tbl" id="expbTbl"></table></div>
+  <div class="big g" id="expbBox"></div>
+  <p><b>So: a one-time lump is genuinely fine.</b> Per dollar it is the best-performing row on this entire
+  page — <span id="perDollarLine"></span> Its limitation is not the rate of return. It is that there are only
+  so many of those dollars, and no more are coming. The contributor's dollars each do less work and there
+  are simply far more of them.</p>
+  <div class="big g" id="bothBox"></div>
+  <div class="sep"></div>
+</section>
+
+<!-- ============ 4. WILL IT CONTINUE ============ -->
+<section id="continue">
+  <div class="kick"><span class="kn">04</span>"But what if it just… stops?"</div>
+  <h2>The fear is reasonable. Here is the whole record it has to argue with.</h2>
+  <p class="lede">QQQ is 27 years old — too short to answer this. So this section leaves QQQ and uses the
+  longest clean record available: the S&amp;P 500 from <b>1871</b>, monthly, <b>dividends reinvested</b>, and
+  <b>adjusted for inflation</b> using the matching CPI. 156 years. A world war, a depression, two oil shocks,
+  stagflation, a 1987 single-day collapse, a dot-com bubble, a banking crisis and a pandemic.</p>
+
+  <div class="scroll"><table class="tbl" id="histTbl"></table></div>
+  <p class="note">Every decline of 25% or more in the total-return index since 1871. "Deepest fall" is
+  peak-to-trough with dividends reinvested — which is why the 1929 figure reads −81.7% rather than the
+  −86% you normally see quoted from the price index alone.</p>
+
+  <div class="big g" id="crashBox"></div>
+
+  <h3>Every possible starting month, 1871–2026</h3>
+  <p>The real test of "will it continue" is not whether crashes happen — they obviously do, eleven times
+  above. It is whether anyone who held on through them ended up behind. Each row below is every overlapping
+  window of that length in 156 years:</p>
+  <div class="scroll"><table class="tbl" id="rollTbl"></table></div>
+
+  <div class="grid2" id="rollKpis"></div>
+
+  <p><b>That is the honest version of "it always came back."</b> Not that losses don't happen — about
+  <span id="realTenLoss"></span> of ten-year contributor windows ended behind inflation. But that across
+  156 years and <span id="nWindows"></span> overlapping 20-year windows, the number in which the index
+  ended below where it started was <b>zero</b>, and after inflation <span id="real20"></span>. A monthly
+  contributor over those same windows finished ahead <span id="dca20nom"></span> of the time in cash terms
+  and <span id="dca20real"></span> of the time in purchasing power — and the worst 30-year contributor in
+  recorded history still finished at <span id="worst30"></span> their contributions in <i>real</i> money.</p>
+
+  <h3>What this does not prove</h3>
+  <ul>
+    <li><b>It is a record, not a law.</b> 156 years is one history, and every observation in it comes from
+    the country that won the century. The whole record is a single sample of one outcome; survivorship is
+    baked into the data itself and cannot be scrubbed out of it.</li>
+    <li><b>Japan is the counterexample and it is not answered by this table.</b> The Nikkei's 1989 peak took
+    roughly three decades to reclaim. A contributor recovered years earlier than a lump-sum holder — the same
+    mechanism as 1929 above — but "decades" is a real possible answer, not a theoretical one.</li>
+    <li><b>This is the S&amp;P 500, not QQQ.</b> 500 companies across every sector versus 100 non-financial
+    Nasdaq names. The 156-year record belongs to broad ownership of American business; QQQ is a
+    <i>concentrated bet</i> inside it, and deserves a wider error bar than the table above, not a narrower one.</li>
+    <li><b>The projections in section 1 already assume the future is worse.</b> The base case subtracts
+    two percentage points a year from QQQ's own history and the sober case subtracts four, precisely because
+    "it continues exactly as before" is not a safe assumption to build a plan on.</li>
+  </ul>
+  <div class="sep"></div>
+</section>
+
+<!-- ============ 5. ASSUMPTIONS ============ -->
+<section id="method">
+  <div class="kick"><span class="kn">05</span>How to read it, and what would break it</div>
+  <h2>The fine print, in plain words.</h2>
+
+  <div class="grid2">
+    <div class="kpi"><div class="k">The engine</div><div class="v" style="font-size:19px">Block bootstrap</div>
+      <div class="d">QQQ's own daily returns since 1999, resampled in 21-day blocks. Blocks keep volatility
+      clustering and crash sequences intact instead of assuming returns are independent — which is what makes
+      the drawdown and underwater columns meaningful rather than decorative.</div></div>
+    <div class="kpi"><div class="k">The haircut</div><div class="v" style="font-size:19px">−2 pp / year</div>
+      <div class="d">The base case deliberately removes two percentage points a year from history. Starting
+      valuations are higher than history's average and the mega-cap concentration that drove the last decade
+      is not a repeatable input. The "sober" setting removes four.</div></div>
+    <div class="kpi"><div class="k">The middle</div><div class="v" style="font-size:19px">Median, not average</div>
+      <div class="d">The big green number is the middle outcome — half of futures land above, half below.
+      Averages are dragged upward by a handful of spectacular paths and would flatter the plan.</div></div>
+    <div class="kpi"><div class="k">Not included</div><div class="v" style="font-size:19px">Tax and fees</div>
+      <div class="d">Dividends are reinvested and QQQ's 0.20% expense ratio is inside the price history.
+      Your taxes, your brokerage, and your own behaviour are not modelled — and the last of those is the one
+      that actually ends most plans.</div></div>
+  </div>
+
+  <details><summary>What would make these numbers wrong</summary><div class="fa">
+  <b>A permanently lower-return regime.</b> The bootstrap can only resample the returns that happened; it
+  cannot invent a future QQQ has never shown. If the next 30 years are structurally worse than any 30-year
+  stretch in the sample, every column above is optimistic — which is what the −2 and −4 pp settings exist to
+  probe, and they are guesses, not measurements.<br><br>
+  <b>Concentration.</b> QQQ's top holdings are a larger share of the fund than at almost any point in its
+  history. Block resampling preserves the <i>statistical</i> behaviour of the past, not the
+  <i>structural</i> risk of the present.<br><br>
+  <b>You.</b> Every path above assumes contributions never stop. The table in section 2 shows roughly
+  <span id="stopRisk"></span> of futures spend time below what you paid in, typically for about a year and
+  occasionally for four or five. A plan abandoned in year six does not get the year-twenty number, and no
+  amount of simulation fixes that.
+  </div></details>
+
+  <details><summary>Reproduce every number on this page</summary><div class="fa">
+  <code>python3 scripts/dca_cheatsheet.py</code> rebuilds <code>docs/cheatsheet_data.json</code> from
+  <code>data/etfs/QQQ.csv</code> and <code>data/etfs_extended/SPX_monthly_tr.csv</code>; the latter is built by
+  <code>scripts/download_shiller.py</code>. The script prints a reproduction check against the six figures on
+  the original card and matches them to the dollar. Seed and all parameters are constants at the top of the file.
+  </div></details>
+
+  <footer>
+    <div>Sources: QQQ daily total-return history <span id="qqqRange"></span>; S&amp;P 500 monthly with
+    dividends and CPI, <span id="spxRange"></span> (Shiller), spliced to current. Generated
+    <span id="genDate"></span>.</div>
+    <div style="margin-top:8px"><a href="verdict-story.html">The Machine You Can't Beat — the full story</a> ·
+    <a href="index.html">all research</a></div>
+    <div style="margin-top:8px;color:var(--dim)">Not financial advice. These are simulations of a
+    possible future and a record of a single past, not predictions of yours.</div>
+  </footer>
+</section>
+
+</div>
+
+<script src="cheatsheet_data.js"></script>
+<script>
+const D = window.CS, M = D.meta;
+let AMT = 1500, FREQ = 26, SCEN = "base";
+
+const money = v => {
+  const a = Math.abs(v);
+  if (a >= 1e6) return "$" + (v/1e6).toFixed(a/1e6 >= 10 ? 1 : 2) + "M";
+  // only round to "k" above $10,000 - below that the rounding is visible and
+  // wrong ($1,500 must not print as "$2k")
+  if (a >= 1e4) return "$" + Math.round(v/1e3).toLocaleString() + "k";
+  return "$" + Math.round(v).toLocaleString();
+};
+const pct  = v => (v*100).toFixed(v*100 >= 10 ? 0 : 1) + "%";
+const pct1 = v => (v*100).toFixed(1) + "%";
+const yrs  = m => m == null ? "—" : (m/12 < 1 ? m.toFixed(0) + " mo" : (m/12).toFixed(1) + " yrs");
+// $X per contribution at FREQ per year, expressed as the equivalent biweekly rate the engine ran on
+const perBiweek = () => AMT * FREQ / M.per_year;
+const perYear   = () => AMT * FREQ;
+
+/* ---------- controls ---------- */
+const amtBox = document.getElementById("amtChips");
+M.amounts.forEach(a => {
+  const b = document.createElement("button");
+  b.className = "chip" + (a === AMT ? " on" : ""); b.dataset.a = a;
+  b.textContent = "$" + a.toLocaleString();
+  amtBox.appendChild(b);
+});
+const custom = document.createElement("label");
+custom.className = "chip custom";
+custom.innerHTML = '$<input id="amtCustom" type="number" min="1" step="50" placeholder="other">';
+amtBox.appendChild(custom);
+
+amtBox.addEventListener("click", e => {
+  const b = e.target.closest(".chip[data-a]"); if (!b) return;
+  AMT = +b.dataset.a;
+  document.getElementById("amtCustom").value = "";
+  [...amtBox.querySelectorAll(".chip")].forEach(c => c.classList.toggle("on", c === b));
+  render();
+});
+document.getElementById("amtCustom").addEventListener("input", e => {
+  const v = +e.target.value;
+  if (!(v > 0)) return;
+  AMT = v;
+  [...amtBox.querySelectorAll(".chip")].forEach(c => c.classList.remove("on"));
+  custom.classList.add("on");
+  render();
+});
+document.getElementById("freqChips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  FREQ = +b.dataset.f;
+  [...e.currentTarget.children].forEach(c => c.classList.toggle("on", c === b));
+  render();
+});
+document.getElementById("scenChips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  SCEN = b.dataset.s;
+  [...e.currentTarget.children].forEach(c => c.classList.toggle("on", c === b));
+  render();
+});
+
+/* ---------- section 1 ---------- */
+function renderPlan() {
+  const S = D.proj[SCEN], C = perBiweek(), maxMed = S[30].med * C;
+  document.getElementById("totalLine").innerHTML =
+    `<b>$${AMT.toLocaleString()}</b> ${FREQ === 26 ? "every 2 weeks" : "a month"} =
+     <b>${money(perYear())}</b> a year &nbsp;·&nbsp; never stopping, never timing the market.` +
+    (FREQ === 12 ? ` <span class="note">(scored as the same dollars per year contributed fortnightly)</span>` : "");
+
+  document.getElementById("rows").innerHTML = M.horizons.map(y => {
+    const d = S[y], put = d.put_in_per1 * C, med = d.med * C;
+    const w = Math.max(5, med / maxMed * 100), p = put / med * 100;
+    return `<div class="row">
+      <div class="rtop"><div class="yr">${y}<small>years</small></div><div class="val">${money(med)}</div></div>
+      <div class="bar" style="width:${w}%"><div class="b1" style="width:${p}%"></div><div class="b2" style="width:${100-p}%"></div></div>
+      <div class="meta">
+        <span>you put in <b>${money(put)}</b> · growth <b>${money(med-put)}</b></span>
+        <span>middle 50%: <b>${money(d.p25*C)} – ${money(d.p75*C)}</b></span>
+      </div>
+      <div class="meta">
+        <span>unlucky 1-in-20: <b>${money(d.p5*C)}</b> · lucky 1-in-20: <b>${money(d.p95*C)}</b></span>
+        <span>ends below what you put in: <b>${pct1(d.p_loss)}</b></span>
+      </div></div>`;
+  }).join("");
+
+  const R = [10, 20, 30].map(y =>
+    `${y}y <b>≈${money(S[y].real_med * C)}</b>`).join(" &nbsp;·&nbsp; ");
+  document.getElementById("realBox").innerHTML =
+    `<div class="ctl-lab">In today's money — after ${pct(M.infl)}/yr inflation</div>
+     <div style="font-size:16px;color:var(--mut)">${R}</div>
+     <div class="note" style="margin-top:9px">The 30-year nominal figure is the one people quote and the one
+     that misleads: ${money(S[30].med*C)} in thirty years buys what
+     ${money(S[30].real_med*C)} buys today.</div>`;
+}
+
+/* ---------- section 2 ---------- */
+function renderWorst() {
+  const R = D.risk[SCEN], C = perBiweek();
+  document.getElementById("ddTbl").innerHTML =
+    `<thead><tr><th>Keep going for</th><th class="r">Typical worst<br>account drop</th>
+     <th class="r">1-in-20<br>worst drop</th><th class="r">Ever<br>underwater</th>
+     <th class="r">Longest underwater stretch</th></tr></thead><tbody>` +
+    M.horizons.map(y => {
+      const d = R[y];
+      return `<tr><td><b>${y} years</b></td>
+        <td class="r bad">${pct(d.dd_med)}</td>
+        <td class="r bad"><b>${pct(d.dd_p95)}</b></td>
+        <td class="r">${pct(d.under_after_y1)}</td>
+        <td class="r">${d.under_longest_med_months.toFixed(0)} mo ·
+            1-in-10 over <b>${(d.under_longest_p90_months/12).toFixed(1)} yrs</b></td></tr>`;
+    }).join("") + `</tbody>`;
+
+  const r30 = R[30], r10 = R[10];
+  document.getElementById("worstKpis").innerHTML = `
+    <div class="kpi"><div class="k">Worst drop, 30-year plan</div><div class="v bad">${pct(r30.dd_p95)}</div>
+      <div class="d">The 1-in-20 unluckiest future. The typical one is ${pct(r30.dd_med)} — at
+      ${money(D.proj[SCEN][30].med*C)} of account, that is
+      <b>${money(-D.proj[SCEN][30].med*C*r30.dd_med)}</b> of paper value gone, and it is not a tail event.
+      It is the middle of the distribution.</div></div>
+    <div class="kpi"><div class="k">Underwater at some point</div><div class="v warn">${pct(r10.under_after_y1)}</div>
+      <div class="d">Share of 10-year futures where, after the first year, the account is worth less than the
+      cash paid into it. This is the normal experience of contributing, not a warning sign — but it is the
+      moment most plans are abandoned.</div></div>`;
+
+  const q = D.history.qqq_dd.filter(x => x.depth <= -0.20);
+  document.getElementById("qqqDdTbl").innerHTML =
+    `<thead><tr><th>Peak</th><th class="r">Fall</th><th class="r">Time<br>down</th>
+      <th class="r">Lump-sum<br>back to even</th><th class="r">Contributor<br>never below again</th></tr></thead><tbody>` +
+    q.map(x => `<tr><td><b>${x.peak.slice(0,7)}</b></td>
+      <td class="r bad"><b>${pct1(x.depth)}</b></td>
+      <td class="r">${x.to_trough_m.toFixed(0)} mo</td>
+      <td class="r">${yrs(x.total_m)}</td>
+      <td class="r ${x.contrib_final_m != null && x.total_m != null && x.contrib_final_m < x.total_m ? "good" : ""}">
+        ${yrs(x.contrib_final_m)}</td></tr>`).join("") + `</tbody>`;
+
+  const dot = D.history.qqq_dd.find(x => x.depth < -0.8);
+  document.getElementById("dotcomBox").innerHTML =
+    `<div class="n">${pct1(dot.depth)}</div><div class="cap">
+      <b>The dot-com collapse — the deepest fall a major index has taken in living memory.</b>
+      A lump-sum buyer at the March 2000 peak waited <b>${yrs(dot.total_m)}</b> to see their money again.
+      Someone who started contributing at that same peak and never stopped was permanently above their
+      contributions after <b>${yrs(dot.contrib_final_m)}</b> — better, but still the better part of a decade.
+      This is the single strongest argument for contributing, and it is also nine years long.</div>`;
+
+  document.getElementById("stopRisk").textContent = pct(D.risk.base[10].under_after_y1);
+}
+
+/* ---------- section 3 ---------- */
+function renderLump() {
+  const L = D.lump;
+  document.getElementById("lumpTbl").innerHTML =
+    `<thead><tr><th>Horizon</th><th class="r">Spread out<br>middle</th><th class="r">Spread out<br>unlucky 1-in-20</th>
+      <th class="r">All at once<br>middle</th><th class="r">All at once<br>unlucky 1-in-20</th>
+      <th class="r">All-at-once<br>ends ahead</th></tr></thead><tbody>` +
+    M.horizons.map(y => {
+      const d = L[y], better = d.lump.p5 > d.dca.p5;
+      return `<tr><td><b>${y} years</b></td>
+        <td class="r">${d.dca.med.toFixed(2)}×</td>
+        <td class="r ${better ? "" : "good"}">${d.dca.p5.toFixed(2)}×</td>
+        <td class="r"><b>${d.lump.med.toFixed(2)}×</b></td>
+        <td class="r ${better ? "good" : "bad"}">${d.lump.p5.toFixed(2)}×</td>
+        <td class="r">${pct(d.p_lump_wins)}</td></tr>`;
+    }).join("") + `</tbody>`;
+
+  const l10 = L[10], l30 = L[30];
+  document.getElementById("lumpVerdict").innerHTML =
+    `<div class="n">${pct(l30.p_lump_wins)}</div><div class="cap">
+      <b>Putting it all in at once beat spreading it out in ${pct(l30.p_lump_wins)} of 30-year futures</b>
+      — median ${l30.lump.med.toFixed(1)}× the money against ${l30.dca.med.toFixed(1)}×, on identical dollars.
+      What it buys with that lead is risk: at ten years its unlucky-1-in-20 outcome is
+      <b>${l10.lump.p5.toFixed(2)}×</b> against the contributor's <b>${l10.dca.p5.toFixed(2)}×</b>, and its
+      best-to-worst spread is <b>${l10.spread_lump.toFixed(0)}×</b> against <b>${l10.spread_dca.toFixed(0)}×</b>.</div>`;
+
+  const E = D.entry_luck.qqq;
+  document.getElementById("luckTbl").innerHTML =
+    `<thead><tr><th>Same money, ten years,<br>${E.n_starts} possible start dates</th>
+      <th class="r">Worst<br>start</th><th class="r">Middle</th><th class="r">Best<br>start</th>
+      <th class="r">Start dates that<br>lost money</th></tr></thead><tbody>
+      <tr><td><b>All in on one day</b></td><td class="r bad"><b>${E.lump.worst.toFixed(2)}×</b></td>
+        <td class="r">${E.lump.med.toFixed(2)}×</td><td class="r">${E.lump.best.toFixed(2)}×</td>
+        <td class="r bad">${pct1(E.lump.p_loss)}</td></tr>
+      <tr><td>Spread over the first year, then held</td><td class="r">${E.dca12.worst.toFixed(2)}×</td>
+        <td class="r">${E.dca12.med.toFixed(2)}×</td><td class="r">${E.dca12.best.toFixed(2)}×</td>
+        <td class="r">${pct1(E.dca12.p_loss)}</td></tr>
+      <tr><td><b>Spread evenly across all ten years</b></td><td class="r good"><b>${E.dca_full.worst.toFixed(2)}×</b></td>
+        <td class="r">${E.dca_full.med.toFixed(2)}×</td><td class="r">${E.dca_full.best.toFixed(2)}×</td>
+        <td class="r good"><b>${pct1(E.dca_full.p_loss)}</b></td></tr></tbody>`;
+
+  document.getElementById("luckKpis").innerHTML = `
+    <div class="kpi"><div class="k">Odds of a losing decade</div>
+      <div class="v"><span class="bad">${pct1(E.lump.p_loss)}</span>
+        <span style="color:var(--dim);font-size:18px"> → </span><span class="good">${pct1(E.dca_full.p_loss)}</span></div>
+      <div class="d">Share of the ${E.n_starts} possible start dates whose ten years ended below the money put
+      in. Contributing steadily cut it by about ${(E.lump.p_loss/E.dca_full.p_loss).toFixed(0)}×. This is
+      "increases your odds of success", stated as a number.</div></div>
+    <div class="kpi"><div class="k">Worst start date</div>
+      <div class="v"><span class="bad">${E.lump.worst.toFixed(2)}×</span>
+        <span style="color:var(--dim);font-size:18px"> → </span><span class="good">${E.dca_full.worst.toFixed(2)}×</span></div>
+      <div class="d">The unluckiest possible day to have your money. Spreading purchases lifted the floor from
+      losing ${pct(1-E.lump.worst)} of it to losing ${pct(1-E.dca_full.worst)} — while giving up the top end,
+      which is the trade.</div></div>`;
+
+  document.getElementById("luckSpreadA").textContent = E.lump.spread.toFixed(0) + "×";
+  document.getElementById("luckSpreadB").textContent = E.dca_full.spread.toFixed(0) + "×";
+
+  const B = D.lump_b, L0 = B.lump0;
+  document.getElementById("expBintro").innerHTML =
+    `Three people, base case. <b>A</b> invests ${money(L0)} today and never again.
+     <b>B</b> starts with nothing and contributes ${money(B.contrib)} every two weeks — the headline plan,
+     ${money(B.contrib * M.per_year)} a year. <b>C</b> does both.`;
+  document.getElementById("expbTbl").innerHTML =
+    `<thead><tr><th>After</th><th class="r">A<br>${money(L0)} once</th><th class="r">A's<br>unlucky 1-in-20</th>
+      <th class="r">B<br>contributes only</th><th class="r">B's<br>unlucky 1-in-20</th>
+      <th class="r">C<br>both</th></tr></thead><tbody>` +
+    M.horizons.map(y => {
+      const d = B.by_year[y];
+      return `<tr><td><b>${y} years</b></td>
+        <td class="r">${money(d.A_lump_only.med)}</td>
+        <td class="r">${money(d.A_lump_only.p5)}</td>
+        <td class="r"><b>${money(d.B_dca_only.med)}</b></td>
+        <td class="r">${money(d.B_dca_only.p5)}</td>
+        <td class="r good"><b>${money(d.C_both.med)}</b></td></tr>`;
+    }).join("") + `</tbody>`;
+
+  const b30 = B.by_year[30];
+  document.getElementById("expbBox").innerHTML =
+    `<div class="n">year ${B.crossover_year}</div><div class="cap">
+      <b>When the steady contributor overtakes the one-off lump.</b> ${money(L0)} invested once and left
+      alone is worth a median ${money(b30.A_lump_only.med)} after thirty years — a real result from doing
+      one thing well and then nothing. The contributor passes it in year ${B.crossover_year} and ends at
+      ${money(b30.B_dca_only.med)}.</div>`;
+
+  document.getElementById("perDollarLine").innerHTML =
+    `each dollar of the one-off lump becomes a median <b>$${b30.per_dollar_A.toFixed(2)}</b> over thirty years,
+     against <b>$${b30.per_dollar_B.toFixed(2)}</b> for each contributed dollar.`;
+
+  document.getElementById("bothBox").innerHTML =
+    `<div class="n">${money(b30.C_both.med)}</div><div class="cap">
+      <b>And the answer nobody frames as a choice: do both.</b> The lump goes in now and works for thirty
+      years; the contributions keep buying through every crash it runs into. There is no rule that says you
+      must pick one, and the arithmetic does not reward picking one.</div>`;
+}
+
+/* ---------- section 4 ---------- */
+function renderHistory() {
+  const H = D.history.spx_tr_nominal;
+  document.getElementById("histTbl").innerHTML =
+    `<thead><tr><th>Crisis</th><th>Peak</th><th class="r">Deepest<br>fall</th>
+      <th class="r">Lump-sum<br>back to even</th><th class="r">Contributor<br>never below again</th></tr></thead><tbody>` +
+    H.map(x => {
+      const NAMES = {"1876-03":"Long Depression","1893-01":"Panic of 1893","1902-09":"Rich Man's Panic",
+        "1906-09":"Panic of 1907","1916-11":"WWI / 1920–21 depression","1929-09":"Great Crash & Depression",
+        "1968-12":"1969–70 bear","1973-01":"Oil shock & stagflation","1987-08":"Black Monday",
+        "2000-08":"Dot-com bust","2007-10":"Global financial crisis"};
+      const faster = x.contrib_final_m != null && x.lump_total_m != null && x.contrib_final_m < x.lump_total_m;
+      return `<tr><td><b>${NAMES[x.peak] || x.peak}</b></td><td>${x.peak}</td>
+        <td class="r bad"><b>${pct1(x.depth)}</b></td>
+        <td class="r">${yrs(x.lump_total_m)}</td>
+        <td class="r ${faster ? "good" : "warn"}">${yrs(x.contrib_final_m)}</td></tr>`;
+    }).join("") + `</tbody>`;
+
+  const deep = H.find(x => x.peak === "1929-09"), gfc = H.find(x => x.peak === "2007-10");
+  const faster = H.filter(x => x.contrib_final_m != null && x.lump_total_m != null
+                               && x.contrib_final_m < x.lump_total_m).length;
+  document.getElementById("crashBox").innerHTML =
+    `<div class="n">${H.length} / ${H.length}</div><div class="cap">
+      <b>Every one of them was eventually recovered — including the worst.</b> The 1929 crash took a
+      lump-sum holder ${yrs(deep.lump_total_m)} to get back to even with dividends reinvested; someone
+      contributing monthly from the peak was permanently ahead of their contributions after
+      ${yrs(deep.contrib_final_m)}. In 2008 the gap was ${yrs(gfc.lump_total_m)} against
+      ${yrs(gfc.contrib_final_m)}. The contributor was past it sooner in ${faster} of the ${H.length} crashes —
+      <b>not all of them</b>, and the exceptions are the ones where a second crash arrived before the account
+      had grown.</div>`;
+
+  const R = D.history.rolling_tr;
+  document.getElementById("rollTbl").innerHTML =
+    `<thead><tr><th>Window</th><th class="r">Windows<br>tested</th>
+      <th class="r">Lump<br>ended ahead</th><th class="r">…after<br>inflation</th>
+      <th class="r">Contributor<br>ended ahead</th><th class="r">…after<br>inflation</th>
+      <th class="r">Worst contributor<br>after inflation</th></tr></thead><tbody>` +
+    [10,15,20,25,30].map(y => {
+      const d = R[y];
+      return `<tr><td><b>${y} years</b></td><td class="r">${d.n.toLocaleString()}</td>
+        <td class="r ${d.lump_pos === 1 ? "good" : ""}">${pct1(d.lump_pos)}</td>
+        <td class="r">${pct1(d.lump_pos_real)}</td>
+        <td class="r ${d.dca_pos === 1 ? "good" : ""}">${pct1(d.dca_pos)}</td>
+        <td class="r ${d.dca_pos_real === 1 ? "good" : ""}">${pct1(d.dca_pos_real)}</td>
+        <td class="r">${d.dca_worst_real.toFixed(2)}×</td></tr>`;
+    }).join("") + `</tbody>`;
+
+  document.getElementById("rollKpis").innerHTML = `
+    <div class="kpi"><div class="k">20-year windows since 1871</div><div class="v good">${pct1(R[20].lump_pos)}</div>
+      <div class="d">All ${R[20].n.toLocaleString()} of them ended above where they started, dividends
+      reinvested. The worst of them still compounded at
+      ${pct1(R[20].lump_worst_cagr)} a year; the median at ${pct1(R[20].lump_med_cagr)}.</div></div>
+    <div class="kpi"><div class="k">30-year contributor, after inflation</div>
+      <div class="v good">${pct1(R[30].dca_pos_real)}</div>
+      <div class="d">Share of the ${R[30].n.toLocaleString()} thirty-year windows in which someone
+      contributing every month ended above their contributions <i>in real purchasing power</i>. The worst
+      finished at ${R[30].dca_worst_real.toFixed(2)}× — the least impressive good outcome in 156 years.</div></div>`;
+
+  document.getElementById("realTenLoss").textContent = pct(1 - R[10].dca_pos_real);
+  document.getElementById("nWindows").textContent = R[20].n.toLocaleString();
+  const miss20 = Math.round((1 - R[20].lump_pos_real) * R[20].n);
+  document.getElementById("real20").textContent =
+    miss20 === 0 ? "still zero" : (miss20 === 1 ? "exactly one of the " + R[20].n.toLocaleString()
+                                                : miss20.toLocaleString() + " of them");
+  document.getElementById("dca20nom").textContent = pct1(R[20].dca_pos);
+  document.getElementById("dca20real").textContent = pct1(R[20].dca_pos_real);
+  document.getElementById("worst30").textContent = R[30].dca_worst_real.toFixed(2) + "×";
+}
+
+function render() { renderPlan(); renderWorst(); renderLump(); renderHistory(); }
+
+document.getElementById("nsimTxt").textContent = M.nsim.toLocaleString();
+document.getElementById("qqqRange").textContent = M.qqq_start.slice(0,7) + " to " + M.qqq_end.slice(0,7);
+document.getElementById("spxRange").textContent = "1871 to " + M.spx_end.slice(0,4);
+document.getElementById("genDate").textContent = M.generated;
+render();
+</script>
+</body></html>
