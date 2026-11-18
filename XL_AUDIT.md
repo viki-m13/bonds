@@ -1,5 +1,8 @@
 # KEYSTONE-XL & GRANITE-XL — trade-desk audit (2026-08-07)
 
+> **2026-11 LIVE-REALISM AUDIT — read [`BEDROCK_LIVE_AUDIT.md`](BEDROCK_LIVE_AUDIT.md) first.** The entry signal is confirmed (+5–6% excess per 1y hold vs same-bond random entries), but the published book CAGRs (+13% live replay, +16.7% pipeline) are artifacts of a daily-renormalized NAV on noisy marks, panel-exit coupon credit and phantom coupons on defaulted bonds. An honest cash-ledger book earns ≈ +1–4% OOS CAGR with −40–55% maxDD. Do not plan on the numbers below.
+
+
 Full adversarial audit of the two XL strategies — the muni book (KEYSTONE-XL,
 `munis/`) and the corporate book (GRANITE-XL, `corps/`) — done the way a
 hedge-fund PM would demand it: reproduce everything from the committed data,

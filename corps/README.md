@@ -11,6 +11,9 @@ data.
 
 ## Status
 
+> **2026-11 LIVE-REALISM AUDIT — read [`BEDROCK_LIVE_AUDIT.md`](../BEDROCK_LIVE_AUDIT.md) first.** The entry signal is confirmed (+5–6% excess per 1y hold vs same-bond random entries), but the published book CAGRs (+13% live replay, +16.7% pipeline) are artifacts of a daily-renormalized NAV on noisy marks, panel-exit coupon credit and phantom coupons on defaulted bonds. An honest cash-ledger book earns ≈ +1–4% OOS CAGR with −40–55% maxDD. Do not plan on the numbers below.
+
+
 **Working corporate strategy, validated out-of-sample on 22 years of free
 data.** (2026-08: a full trade-desk audit of the GRANITE-XL operating point —
 carry proxy, admission protocol, look-ahead, live-readiness — lives in
