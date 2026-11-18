@@ -1,5 +1,8 @@
 # BEDROCK — literature-driven design for a post-GRANITE fixed-income strategy
 
+> **2026-11 LIVE-REALISM AUDIT — read [`BEDROCK_LIVE_AUDIT.md`](BEDROCK_LIVE_AUDIT.md) first.** The entry signal is confirmed (+5–6% excess per 1y hold vs same-bond random entries), but the published book CAGRs (+13% live replay, +16.7% pipeline) are artifacts of a daily-renormalized NAV on noisy marks, panel-exit coupon credit and phantom coupons on defaulted bonds. An honest cash-ledger book earns ≈ +1–4% OOS CAGR with −40–55% maxDD. Do not plan on the numbers below.
+
+
 *2026-08. An extensive sweep of academic literature, industry research, and live
 practitioner records across fixed-income sectors — six parallel research tracks
 plus targeted deep-dives (~60 primary sources) — filtered against the hard
