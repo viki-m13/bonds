@@ -53,6 +53,69 @@ with the FRED regime (thresholds unchanged at 1.03 entry pause and 1.08 exit).
   it), so the OOS look is a sanity check, not clean proof. The clean test is
   the first OSBAP release after 2025-03.
 
-## 4. Results
+## 4. Results (run after the commit that froze §1–§3)
 
-*(filled in after the runs; see below)*
+### 4a. Engine walk, IS 2003–2015: what the live frictions cost
+
+| step | CAGR | Sharpe (m) | Sharpe unsmoothed | max DD |
+|---|--:|--:|--:|--:|
+| old engine (panel regime, mid marks, no caps) | +7.16% | 1.30 | 0.83 | −8.8% |
+| + FRED HY-OAS regime (2-day lag) | +7.65% | 1.41 | 0.86 | −6.3% |
+| + bid marks | +7.64% | 1.40 | 0.87 | −6.3% |
+| + $10M AUM, 20% volume caps, impact 1.0 pt (**LF-0**) | **+7.58%** | **1.30** | **0.86** | **−8.6%** |
+
+In-sample, the frictions are cheap at $10M. The public FRED regime is at least
+as good as the panel-built one.
+
+### 4b. IS screen (admission: IS CAGR and Sharpe both up, neither IS half worse)
+
+| candidate | IS CAGR | IS Sharpe | 2003–09 Sharpe | 2010–15 Sharpe | verdict |
+|---|--:|--:|--:|--:|---|
+| LF-0 | +7.58% | 1.30 | 1.38 | 1.19 | baseline |
+| I1 staged exit | +7.72% | 1.33 | 1.35 | 1.35 | **rejected** (2003–09 Sharpe lower) |
+| I2 rate overlay | +7.66% | 1.31 | 1.38 | 1.24 | **admitted** |
+| I3 inverse-vol sizing | +6.70% | 1.15 | 1.26 | 1.00 | **rejected** |
+
+### 4c. Single OOS look, 2016-01 → 2025-03, live-faithful engine
+
+| book | CAGR | Sharpe (m) | Sharpe unsmoothed | Sharpe (annual) | max DD |
+|---|--:|--:|--:|--:|--:|
+| LF-0 | +5.07% | 0.64 | 0.52 | 0.44 | −12.8% |
+| **LF-0 + I2 rate overlay (CCMQ-L)** | **+5.17%** | **0.67** | **0.54** | **0.47** | **−12.0%** |
+| CCMQ-L, impact 0.5 pt | +5.52% | 0.74 | 0.61 | 0.52 | −11.5% |
+| CCMQ-L, impact 2.0 pt | +4.52% | 0.51 | 0.41 | 0.37 | −13.1% |
+| CCMQ-L, $25M AUM | +4.83% | 0.56 | 0.49 | 0.44 | −11.6% |
+| CCMQ-L, $100M AUM | +4.46% | 0.47 | 0.44 | 0.44 | −9.1% |
+
+Benchmarks over the same window: HYG +5.1% / −22% DD, LQD +2.9% / −25% DD,
+T-bills +2.1%.
+
+### 4d. What this means
+
+* **Out of sample, the live frictions cost about 0.6 points of CAGR**:
+  +5.71% (old engine) → +5.07% (live-faithful), or about 0.9 points against
+  the FRED-regime version on the old engine (+6.02%). Planning numbers should
+  come from this engine, not the old one.
+* **The pre-registered improvements added little.** Only the rate overlay
+  survived (+0.1 point OOS, slightly lower drawdown). The strategy is near its
+  plateau on this data; more parameter work would mostly fit noise.
+* **Live planning numbers (CCMQ-L): about +4.5–5.5% CAGR, Sharpe 0.45–0.6
+  (unsmoothed / annual), max drawdown −12 to −13%, capacity ~$25M before
+  returns fall off noticeably.**
+
+## 5. What still separates this from live trading
+
+1. **Daily TRACE data feed (blocker).** The public OSBAP panel ends
+   2025-03-31 and is refreshed about once a year. Live selection needs daily
+   per-bond customer bid/ask/volume, from FINRA (TRACE subscription), WRDS or
+   a vendor, mapped into the panel schema (`six, date, mid, s_px, p_px, cs,
+   qvolume, dv, matf`). The regime already runs on FRED.
+2. **One code path for backtest and live.** A daily signal script should call
+   the same candidate scan, filters, score and regime code to emit tomorrow's
+   limit orders and exits. Without that, live and backtest drift apart.
+3. **Paper trading.** Run the signal script for 3–6 months, log the limit
+   orders placed, which filled and at what price, and compare each against
+   what the engine assumed (fill rate, slippage vs. the 1/8 + impact model,
+   exit days needed). Only then size up.
+4. **Fresh out-of-sample.** Rerun the frozen CCMQ-L on the first OSBAP release
+   past 2025-03, untouched.
