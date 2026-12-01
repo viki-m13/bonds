@@ -269,7 +269,12 @@ def resolve_position_lifecycle(
             fb_kind = "stale"
         else:
             # Bond disappeared from OSBAP before `sig_d`!
-            settle_d = sig_d
+            # FIX (2026-12 review): settle at disappearance + `gone_lag` days, not at
+            # `sig_d`. The old code credited coupon (and carried a flat mark) from the
+            # bond's last print all the way to `sig_d` (~7 months on average), even
+            # though a called / tendered / withdrawn bond stops paying. Cash then
+            # earns T-bills like any other proceeds.
+            settle_d = min(sig_d, last_d + int(cfg.get("gone_lag", 30)))
             lmat = float(b["last_mat"])
             if lmat <= 1.1:
                 px_fb = max(last_bid_obs - h, 0.01)

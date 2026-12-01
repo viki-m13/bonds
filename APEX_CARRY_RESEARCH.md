@@ -1,5 +1,45 @@
 # APEX-CARRY: Live-Faithful Corporate Bond Strategy — Complete Discovery, Audit & Out-of-Sample Validation
 
+> ## ⚠ 2026-12 correction and verdict — read this first
+>
+> **Bug fixed.** When a held bond disappeared from the OSBAP panel before its
+> scheduled exit (`gone_*` exits: 32% of IS and 46% of OOS trades), the engine
+> settled it on the scheduled exit day (≈ entry + 365) instead of when it
+> disappeared. Coupon kept accruing and the NAV mark stayed flat for **~7 months
+> on average** after the bond was gone. That added return and smoothed the curve.
+> `is_live_engine.py` now settles such positions 30 days after the last print
+> (price rule unchanged: last bid − h); the cash then earns T-bills. Nothing else
+> changed. The frozen validator was re-run as-is.
+>
+> | frozen APEX-CARRY | before fix | **after fix** | CCMQ-L (main) |
+> |---|---|---|---|
+> | IS 2003–15, impact 0.35 | +6.82% / ShM 1.14 / DD −13.1% | **+5.60% / 0.71 / −22.6%** | |
+> | OOS 2016–25, impact 0.35 | +5.32% / 0.80 / −11.5% | **+5.56% / 0.75 / −12.1%** | |
+> | IS, impact 1.0 | +6.30% / 1.02 / −13.3% | **+5.21% / 0.66 / −21.3%** | +7.66% / 1.31 / −8.5% |
+> | OOS, impact 1.0 | +4.99% / 0.72 / −11.5% | **+5.15% / 0.67 / −12.1%** | +5.17% / 0.67 / −12.0% |
+> | Full 2003–25, impact 1.0 | +5.92% / 0.94 / −13.3% | **+5.18% / 0.63 / −21.3%** | +6.53% / 1.00 / −11.8% |
+> | OOS random picks, same gates (A8) | +3.95% | **+3.36%** | |
+>
+> **Verdict: APEX-CARRY does not replace CCMQ-L.** Out-of-sample it ties CCMQ-L
+> (+5.15% vs +5.17% at the same 1.0-pt impact), and in-sample and over the full
+> period it is clearly worse (in-sample Sharpe 0.66 vs 1.31, drawdown −21% vs
+> −9%). The spec was selected on the bug-inflated engine. Under the fix, the
+> in-sample ablations show the regime and snapback components *raise* the
+> drawdown (−12.7% without them vs −22.6% with), because snapback buys back
+> into 2008. Its ranking still adds real value: about +1.8 to +2.2 points a year
+> over random picks in the same gates. Kept as archived research.
+>
+> **Other caveats.** (1) The $250M issue-size filter uses each bond's *last*
+> recorded amount outstanding (`bond_static.parquet`), not the amount on the
+> trade date: a mild look-ahead. (2) The headline "OOS slice of continuous run"
+> column mixes in positions from before 2016; use the standalone OOS column.
+> (3) The pre-correction numbers in the rest of this document and in
+> `corps/research/apex_carry/is_discovery_results.json` come from the old
+> engine. The corrected frozen run is `corps/research/apex_carry_results.json`;
+> the original run is kept as `apex_carry_results_precorrection.json`. (4) The
+> foresight issue §1.2 attributes to `live_sim.py` exists as a code path, but
+> it skipped **zero** CCMQ-L entries over 2003–2025.
+
 ## Executive Summary
 
 **`APEX-CARRY`** (*Amortized-Cost-Netted Carry, Spread-Compression & Macro-Lag Risk-Adjusted Corporate Bond Strategy*) is a 100% causal, zero-foresight, live-executable institutional corporate bond trading strategy discovered exclusively on an air-gapped **In-Sample (`IS: 2003-01-01 .. 2015-12-31`)** split of the Open Source Bond Asset Pricing (OSBAP / TRACE) daily dealer-quote panel (55,545 corporate bonds, 29.67M bond-day observations) and evaluated in a single frozen pre-registered **Out-of-Sample (`OOS: 2016-01-01 .. 2025-03-31`, 9.25 years)** run.
