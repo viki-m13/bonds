@@ -38,6 +38,10 @@ IS_HI = e2.D("2015-12-31")
 OOS_LO = e2.D("2016-01-01")
 OOS_HI = e2.D("2025-03-31")
 
+
+def ds(day_int: int) -> str:
+    return str(np.datetime64(int(day_int), "D"))
+
 # ============================================================================
 # FROZEN PRE-REGISTERED SPECIFICATION (from IS `S5_hold365_full_deploy`)
 # ============================================================================
@@ -304,7 +308,7 @@ def build_causal_events(bonds: dict, lo_day: int, hi_day: int, cache_path: Path 
     if cache_path is not None:
         with open(cache_path, "wb") as f:
             pickle.dump(out, f, protocol=5)
-    print(f"Built causal event cache [{e2.ds(lo_day)}..{e2.ds(hi_day)}]: {len(ed_all):,} rows across {len(u_days):,} days ({time.time()-t0:.1f}s)", flush=True)
+    print(f"Built causal event cache [{ds(lo_day)}..{ds(hi_day)}]: {len(ed_all):,} rows across {len(u_days):,} days ({time.time()-t0:.1f}s)", flush=True)
     return out
 
 
@@ -531,7 +535,7 @@ def summarize_run(res: dict) -> dict:
         "mean_hold_days": round(float(np.mean(holds)), 1) if holds else 0.0,
         "mean_exit_slices": round(float(np.mean(slices)), 2) if slices else 0.0,
         "mean_exposure": round(float(res["expo"].mean()), 4),
-        "mean_n_pos": round(float(res["n_pos"].mean()), 2),
+        "mean_n_pos": round(float(res["n_open"].mean()), 2),
         "exit_kinds": kinds,
     }
 
@@ -563,9 +567,9 @@ def main():
         "frozen_spec": APEX_FROZEN_SPEC,
         "frozen_sim": APEX_FROZEN_SIM,
         "windows": {
-            "IS": f"{e2.ds(IS_LO)} .. {e2.ds(IS_HI)}",
-            "OOS": f"{e2.ds(OOS_LO)} .. {e2.ds(OOS_HI)}",
-            "FULL": f"{e2.ds(IS_LO)} .. {e2.ds(OOS_HI)}",
+            "IS": f"{ds(IS_LO)} .. {ds(IS_HI)}",
+            "OOS": f"{ds(OOS_LO)} .. {ds(OOS_HI)}",
+            "FULL": f"{ds(IS_LO)} .. {ds(OOS_HI)}",
         },
         "headline": {},
         "eras": {},
@@ -649,7 +653,7 @@ def main():
     picks_oos_base, mex_oos_base = build_daily_picks(ev_full, macro_full, OOS_LO, OOS_HI, APEX_FROZEN_SPEC, 365)
     for aum_m in [1, 5, 10, 25, 50, 100]:
         aum = float(aum_m) * 1_000_000.0
-        min_lot = min(35_000.0, max(10_000.0, aum * 0.0025))
+        min_lot = min(35_000.0, max(10_000.0, aum * 0.0035))
         max_pos = 110 if aum_m <= 10 else (160 if aum_m <= 25 else 240)
         k_slots = 50 if aum_m <= 25 else 80
         sm_c = {**APEX_FROZEN_SIM, "aum0": aum, "K": k_slots, "max_positions": max_pos, "min_lot_usd": min_lot}
@@ -658,7 +662,7 @@ def main():
         sb = r_c["stats_bid"]
         print(
             f"  AUM=${aum_m:3d}M (K={k_slots:2d}, max_pos={max_pos:3d}) | BID: CAGR {sb['cagr']*100:+6.2f}% ShM {sb['sharpe_m']:5.2f} ShG {sb['sharpe_geltner']:5.2f} "
-            f"DD {sb['maxdd']*100:6.2f}% | exp={r_c['expo'].mean()*100:4.1f}% pos={r_c['n_pos'].mean():5.1f} slices={results['aum_capacity_oos'][f'${aum_m}M']['mean_exit_slices']:.2f}",
+            f"DD {sb['maxdd']*100:6.2f}% | exp={r_c['expo'].mean()*100:4.1f}% pos={r_c['n_open'].mean():5.1f} slices={results['aum_capacity_oos'][f'${aum_m}M']['mean_exit_slices']:.2f}",
             flush=True,
         )
 
