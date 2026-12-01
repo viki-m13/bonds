@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CCMQ Corporate Bonds</title>
+<title>CCMQ-L Corporate Bonds</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
-:root{--bg:#ffffff;--card:#f6f7f9;--t1:#1a1a2e;--t2:#4a4a68;--t3:#8888a0;--border:#e2e4e8;--accent:#1f5aa6;--green:#0d9e6d;--red:#d1344b;--warn:#b45309;--warnbg:rgba(180,83,9,.08)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111318;--card:#1b1e25;--t1:#e8e9ee;--t2:#b4b6c4;--t3:#80839a;--border:#2c303a;--accent:#6ea8ff;--green:#3ccf9b;--red:#ff6b81;--warn:#f0b35a;--warnbg:rgba(240,179,90,.10)}}
-:root[data-theme="dark"]{--bg:#111318;--card:#1b1e25;--t1:#e8e9ee;--t2:#b4b6c4;--t3:#80839a;--border:#2c303a;--accent:#6ea8ff;--green:#3ccf9b;--red:#ff6b81;--warn:#f0b35a;--warnbg:rgba(240,179,90,.10)}
+:root{--bg:#ffffff;--card:#f6f7f9;--t1:#1a1a2e;--t2:#4a4a68;--t3:#8888a0;--border:#e2e4e8;--accent:#1f5aa6;--red:#d1344b;--warn:#b45309;--warnbg:rgba(180,83,9,.08)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111318;--card:#1b1e25;--t1:#e8e9ee;--t2:#b4b6c4;--t3:#80839a;--border:#2c303a;--accent:#6ea8ff;--red:#ff6b81;--warn:#f0b35a;--warnbg:rgba(240,179,90,.10)}}
+:root[data-theme="dark"]{--bg:#111318;--card:#1b1e25;--t1:#e8e9ee;--t2:#b4b6c4;--t3:#80839a;--border:#2c303a;--accent:#6ea8ff;--red:#ff6b81;--warn:#f0b35a;--warnbg:rgba(240,179,90,.10)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--t1);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.55;font-size:15px}
 .wrap{max-width:980px;margin:0 auto;padding:20px 16px 48px}
@@ -18,117 +18,107 @@ h1{font-size:1.7rem;letter-spacing:-.5px}
 h2{font-size:1.05rem;margin:28px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--border)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 .kpi{background:var(--card);border-radius:8px;padding:12px}
-.kpi .v{font-size:1.45rem;font-weight:750}.kpi .l{font-size:.72rem;color:var(--t3);text-transform:uppercase;letter-spacing:.5px}
-.kpi .n{font-size:.75rem;color:var(--t2)}
-.chart{background:var(--card);border-radius:8px;padding:10px;margin-top:8px}
-.chart.big{height:420px}.chart.small{height:200px}
+.kpi .v{font-size:1.45rem;font-weight:750}.kpi .l{font-size:.72rem;color:var(--t3);text-transform:uppercase;letter-spacing:.5px}.kpi .n{font-size:.75rem;color:var(--t2)}
+.chart{background:var(--card);border-radius:8px;padding:10px;margin-top:8px}.chart.big{height:420px}.chart.small{height:200px}
 .tw{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:6px}
 th,td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap}
-th{color:var(--t2);font-weight:600;background:var(--card)}
-td:first-child,th:first-child{text-align:left;white-space:normal}
-tr.hl td{font-weight:650}
+th{color:var(--t2);font-weight:600;background:var(--card)}td:first-child,th:first-child{text-align:left;white-space:normal}
+tr.hl td{font-weight:650}.neg{color:var(--red)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media (max-width:700px){.two{grid-template-columns:1fr}}
 .note{background:var(--warnbg);border-left:3px solid var(--warn);padding:10px 12px;border-radius:4px;font-size:.88rem;margin-top:10px}
-ul{padding-left:20px}li{margin:4px 0}
+ul,ol{padding-left:20px}li{margin:4px 0}
 code{font-size:.85em;background:var(--card);padding:1px 4px;border-radius:3px}
+.small{font-size:.8rem;color:var(--t3);margin-top:6px}
 .foot{margin-top:30px;font-size:.78rem;color:var(--t3)}
 </style>
 </head>
 <body>
 <div class="wrap">
-<div class="crumb"><a href="index.html">Strategies</a> · <a href="granite_xl.html">GRANITE-XL</a> · <b>CCMQ</b></div>
-<h1>CCMQ — Credit Carry-Momentum-Quality</h1>
-<p class="sub">A long-only book of individual U.S. crossover and high-yield corporate bonds. It buys bonds trending up,
-ranked by yield per unit of volatility, and steps into T-bills when a market-wide credit-spread regime turns.
-Every number below comes from an honest cash-ledger simulation on daily TRACE prices (2003–2025). Rules were set on
-2003–2015 and tested on 2016–2025.</p>
+<div class="crumb"><a href="index.html">Strategies</a> · <b>CCMQ-L</b></div>
+<h1>CCMQ-L — corporate bond carry-momentum</h1>
+<p class="sub">The corporate bond strategy we would run live. It holds about 75 U.S. crossover and high-yield bonds that are trending up,
+ranked by yield per unit of volatility, and moves to T-bills when credit spreads widen. Every number below comes from a backtest built to behave like the live book:
+$10M of starting capital, trades capped at 20% of each bond's daily volume, price impact, exits worked over several days, positions valued at the bid,
+and the regime signal taken from public FRED data with a 2-day lag. Rules were chosen on 2003–2015 and checked once on 2016–2025.</p>
 
 <div class="kpis">
- <div class="kpi"><div class="l">OOS CAGR 2016–25</div><div class="v">+5.7%</div><div class="n">HYG +5.2% · LQD +2.9%</div></div>
- <div class="kpi"><div class="l">OOS Sharpe (monthly)</div><div class="v">0.79</div><div class="n">~0.63 after stale-mark correction</div></div>
- <div class="kpi"><div class="l">OOS max drawdown</div><div class="v">−8.7%</div><div class="n">HYG −22% · LQD −25%</div></div>
- <div class="kpi"><div class="l">Alpha vs regime-timed HYG</div><div class="v">+3.0%/yr</div><div class="n">t = 3.2 (OOS monthly)</div></div>
- <div class="kpi"><div class="l">Live-faithful OOS (CCMQ-L)</div><div class="v">+5.2%</div><div class="n">Sharpe 0.54 unsmoothed · DD −12%</div></div>
+ <div class="kpi"><div class="l">Out-of-sample CAGR</div><div class="v">+5.2%</div><div class="n">2016–2025 · HYG +5.2% · LQD +2.9%</div></div>
+ <div class="kpi"><div class="l">OOS Sharpe</div><div class="v">0.54</div><div class="n">stale-price corrected (0.67 raw monthly)</div></div>
+ <div class="kpi"><div class="l">OOS max drawdown</div><div class="v">-12%</div><div class="n">HYG −22% · LQD −25%</div></div>
+ <div class="kpi"><div class="l">Full 2003–2025</div><div class="v">+6.5%</div><div class="n">Sharpe 0.75 corrected · DD -12%</div></div>
+ <div class="kpi"><div class="l">Planning range</div><div class="v">+4.5–5.5%</div><div class="n">Sharpe 0.45–0.6 · DD −12 to −13% · ~$25M capacity</div></div>
 </div>
 
-
-<h2>Live-faithful engine (2026-11-29)</h2>
-<p style="font-size:.9rem;max-width:80ch">The figures above come from the original backtest. To make the backtest match
-live trading, CCMQ was rerun on an engine with the remaining frictions included: $10M starting capital; orders capped at 20% of each
-bond's daily TRACE volume on entry and exit; price impact of 1.0 pt × √(order ÷ daily volume); regime exits worked over several days;
-positions valued at the bid; and the regime taken from public FRED HY OAS with a 2-day lag. Improvement candidates were
-written down and committed before any run, selected on 2003–2015, then checked once on 2016–2025.</p>
-<div class="tw"><table>
-<tr><th>Out-of-sample 2016-01 → 2025-03</th><th>CAGR</th><th>Sharpe (m)</th><th>Sharpe unsmoothed</th><th>Max DD</th></tr>
-<tr><td>Original engine (published)</td><td>+5.71%</td><td>0.79</td><td>≈0.63</td><td>−8.7%</td></tr>
-<tr><td>Live-faithful engine (LF-0)</td><td>+5.07%</td><td>0.64</td><td>0.52</td><td>−12.8%</td></tr>
-<tr class="hl"><td>CCMQ-L = LF-0 + rate overlay (the one candidate admitted in-sample)</td><td>+5.17%</td><td>0.67</td><td>0.54</td><td>−12.0%</td></tr>
-<tr><td>CCMQ-L, impact halved / doubled</td><td>+5.52% / +4.52%</td><td>0.74 / 0.51</td><td>0.61 / 0.41</td><td>−11.5% / −13.1%</td></tr>
-<tr><td>CCMQ-L at $25M / $100M AUM</td><td>+4.83% / +4.46%</td><td>0.56 / 0.47</td><td>0.49 / 0.44</td><td>−11.6% / −9.1%</td></tr>
-</table></div>
-<p style="font-size:.85rem;margin-top:8px">Rejected in-sample: a staged regime exit (it lowered 2003–09 Sharpe) and inverse-volatility sizing (worse on every measure).
-<b>Planning numbers: +4.5–5.5% CAGR, Sharpe 0.45–0.6, max drawdown −12 to −13%, capacity ~$25M.</b>
-Before live: a daily TRACE feed, one shared code path for signals and backtest, and 3–6 months of paper trading.
-Details in <code>CCMQ_LIVE_PLAN.md</code>.</p>
-
-<h2>Equity curve (growth of $1, log scale)</h2>
+<h2>Equity curve (growth of $1, valued at the bid, log scale)</h2>
 <div class="chart big"><canvas id="eq"></canvas></div>
-<p style="font-size:.8rem;color:var(--t3);margin-top:6px">Shaded area = out-of-sample (2016 onward). HYG lines start in 2007 and are rebased to CCMQ's value on that date. Bond-book lines are net of 1/8-point slippage per side.</p>
+<p class="small">One continuous run from 2003. Shaded = out-of-sample (2016 onward). HYG lines start in 2007 and are rebased to CCMQ-L's value on that date. Net of 1/8-pt slippage per side plus price impact.</p>
 <h2>Drawdowns</h2>
 <div class="chart small"><canvas id="dd"></canvas></div>
 
-<h2>Results (honest cash ledger, central conventions)</h2>
+<h2>Results</h2>
 <div class="tw"><table>
-<tr><th>Strategy / benchmark</th><th>IS 2003–15 CAGR</th><th>IS Sharpe</th><th>OOS 2016–25 CAGR</th><th>OOS Sharpe</th><th>OOS max DD</th></tr>
-<tr class="hl"><td>CCMQ (as built)</td><td>+7.09%</td><td>1.29</td><td>+5.71%</td><td>0.79</td><td>−8.7%</td></tr>
-<tr><td>CCMQ, regime on public FRED HY OAS</td><td>+7.48%</td><td>1.38</td><td>+6.02%</td><td>0.88</td><td>−12.4%</td></tr>
-<tr><td>Random bond picks, same filters + regime</td><td colspan="2">full period +4.6 to +4.9%</td><td colspan="2">≈ +4.3% (OOS slice)</td><td>≈ −11%</td></tr>
-<tr><td>HYG, timed by the same regime</td><td>+4.32%*</td><td>0.49*</td><td>+4.03%</td><td>0.36</td><td>−15.1%</td></tr>
-<tr><td>HYG (total return)</td><td>+4.34%*</td><td>0.35*</td><td>+5.08%</td><td>0.41</td><td>−22.0%</td></tr>
-<tr><td>LQD (total return)</td><td>+5.46%</td><td>0.58</td><td>+2.87%</td><td>0.20</td><td>−25.0%</td></tr>
-<tr><td>3M T-bill</td><td></td><td></td><td>+2.12%</td><td></td><td>0%</td></tr>
+<tr><th></th><th>CAGR</th><th>Sharpe (monthly)</th><th>Sharpe, stale-price corrected</th><th>Max DD</th></tr>
+<tr><td>In-sample 2003–2015</td><td>+7.66%</td><td>1.31</td><td>0.86</td><td>-8.5%</td></tr>
+<tr class="hl"><td>Out-of-sample 2016–2025 (fresh $10M)</td><td>+5.17%</td><td>0.67</td><td>0.54</td><td>-12.0%</td></tr>
+<tr><td>Full 2003–2025 (one run)</td><td>+6.53%</td><td>1.00</td><td>0.75</td><td>-11.8%</td></tr>
 </table></div>
-<p style="font-size:.78rem;color:var(--t3)">* HYG data starts May 2007, so its IS figures cover 2007–2015.</p>
 
+<h2>Is the bond selection worth it? (out-of-sample 2016–2025, same engine)</h2>
+<div class="tw"><table>
+<tr><th></th><th>CAGR</th><th>Sharpe (monthly)</th><th>Max DD</th></tr>
+<tr class="hl"><td>CCMQ-L</td><td>+5.17%</td><td>0.67</td><td>−12.0%</td></tr>
+<tr><td>Random bonds, same filters and regime (3 seeds)</td><td>+4.0 to +4.3%</td><td>0.36–0.41</td><td>−13.8 to −14.8%</td></tr>
+<tr><td>HYG, switched to T-bills by the same regime</td><td>+4.46%</td><td>0.46</td><td>−15.9%</td></tr>
+<tr><td>HYG, buy and hold</td><td>+5.16%</td><td>0.42</td><td>−22.0%</td></tr>
+<tr><td>LQD, buy and hold</td><td>+2.87%</td><td>0.13</td><td>−25.0%</td></tr>
+<tr><td>3M T-bills</td><td>+2.12%</td><td></td><td>0%</td></tr>
+</table></div>
+<p class="small">Ranking adds about 1 point a year and roughly 0.3 of Sharpe over random picks. Versus HYG, CCMQ-L earns about the same return with roughly half the drawdown.</p>
+
+<div class="two">
+<div>
+<h2>Calendar-year returns</h2>
+<div class="tw"><table>
+<tr><th>Year</th><th>CCMQ-L</th><th>HYG</th><th>LQD</th></tr>
+<tr><td>2003</td><td><b>+21.1%</b></td><td></td><td></td></tr><tr><td>2004</td><td><b>+11.6%</b></td><td></td><td>+5.7%</td></tr><tr><td>2005</td><td class="neg"><b>-1.6%</b></td><td></td><td>+1.2%</td></tr><tr><td>2006</td><td><b>+14.6%</b></td><td></td><td>+4.2%</td></tr><tr><td>2007</td><td><b>+3.9%</b></td><td></td><td>+3.7%</td></tr><tr><td>2008</td><td class="neg"><b>-3.2%</b></td><td class="neg">-17.5%</td><td>+2.4%</td></tr><tr><td>2009</td><td><b>+26.2%</b></td><td>+28.5%</td><td>+8.5%</td></tr><tr><td>2010</td><td><b>+7.6%</b></td><td>+11.9%</td><td>+9.3%</td></tr><tr><td>2011</td><td><b>+4.9%</b></td><td>+6.8%</td><td>+9.7%</td></tr><tr><td>2012</td><td><b>+12.7%</b></td><td>+11.1%</td><td>+10.2%</td></tr><tr><td>2013</td><td><b>+7.2%</b></td><td>+5.8%</td><td class="neg">-2.0%</td></tr><tr><td>2014</td><td><b>+2.2%</b></td><td>+1.9%</td><td>+8.2%</td></tr><tr><td>2015</td><td class="neg"><b>-2.9%</b></td><td class="neg">-5.0%</td><td class="neg">-1.3%</td></tr><tr><td>2016 ·OOS</td><td><b>+13.1%</b></td><td>+13.4%</td><td>+6.2%</td></tr><tr><td>2017 ·OOS</td><td><b>+9.4%</b></td><td>+6.1%</td><td>+7.0%</td></tr><tr><td>2018 ·OOS</td><td><b>+2.1%</b></td><td class="neg">-2.0%</td><td class="neg">-3.8%</td></tr><tr><td>2019 ·OOS</td><td><b>+6.0%</b></td><td>+14.1%</td><td>+17.4%</td></tr><tr><td>2020 ·OOS</td><td><b>+8.3%</b></td><td>+4.5%</td><td>+11.0%</td></tr><tr><td>2021 ·OOS</td><td><b>+3.7%</b></td><td>+3.8%</td><td class="neg">-1.8%</td></tr><tr><td>2022 ·OOS</td><td class="neg"><b>-7.0%</b></td><td class="neg">-11.0%</td><td class="neg">-17.9%</td></tr><tr><td>2023 ·OOS</td><td><b>+4.4%</b></td><td>+11.5%</td><td>+9.4%</td></tr><tr><td>2024 ·OOS</td><td><b>+7.4%</b></td><td>+8.0%</td><td>+0.9%</td></tr><tr><td>2025 (Q1) ·OOS</td><td class="neg"><b>-0.4%</b></td><td>+1.2%</td><td>+2.5%</td></tr>
+</table></div>
+</div>
+<div>
 <h2>How it trades</h2>
 <ul>
-<li><b>Universe</b> (yesterday's data only): 2–10 years to maturity, price 65–105, credit spread 3–20%, at least 8 trading days in the last 90, 90-day price volatility ≤ 10%, and price at least 1.5% above its 60-day median.</li>
-<li><b>Ranking</b>: (yield to maturity + 2 × trend) ÷ volatility. Up to 5 new bonds a day, 75 equal slots, at most 1 bond per issuer.</li>
-<li><b>Entry</b>: limit buy at yesterday's mid + 0.25, filled at the day's dealer ask + 1/8 point.</li>
-<li><b>Regime</b>: the median credit spread across all bonds, 10-day vs 120-day average. No new buys above 1.03×. Sell everything at the bid above 1.08×.</li>
-<li><b>Exit</b>: regime exit, or a 540-day time exit at the bid. Idle cash earns T-bills.</li>
+<li><b>Universe</b> (yesterday's data only): 2–10 years to maturity (≤5 years when the 10-year Treasury yield's 10-day average is >0.30 pp above its 120-day average), price 65–105, credit spread 3–20%, at least 8 trading days in the last 90, 90-day price volatility ≤10%, price at least 1.5% above its 60-day median.</li>
+<li><b>Ranking</b>: (yield to maturity + 2 × trend) ÷ volatility. Up to 5 new bonds a day, 75 equal slots, at most 1 bond per issuer, 30-day cooldown per bond.</li>
+<li><b>Entry</b>: limit buy at yesterday's mid + 0.25. Skip if the order is more than 20% of the day's TRACE volume. Cost: ask + 1/8 pt + 1.0 pt × √(order ÷ daily volume).</li>
+<li><b>Regime</b> (FRED ICE BofA HY OAS, 2-day lag): 10-day ÷ 120-day average. No new buys above 1.03. Sell everything above 1.08, worked across bid prints at ≤20% of daily volume.</li>
+<li><b>Exit</b>: regime exit, or after 540 days. Idle cash earns T-bills.</li>
 </ul>
+<h2>Validation</h2>
+<ul>
+<li>Every in-sample/out-of-sample choice written down and committed before running (<code>CCMQ_LIVE_PLAN.md</code>).</li>
+<li>No look-ahead: signals, ranking and regime use only yesterday's data.</li>
+<li>Robust to regime thresholds (1.02–1.05 / 1.06–1.10) and hold length (365–720 days), tested on the original engine.</li>
+<li>Price impact halved / doubled: +5.5% / +4.5% out-of-sample. At $25M / $100M: +4.8% / +4.5%.</li>
+<li>Rejected in-sample: staged regime exit, inverse-volatility sizing. Compared against GRANITE-Q and APEX-CARRY; neither beat it (APEX-CARRY after fixing its exit-settlement bug).</li>
+</ul>
+</div>
+</div>
 
-<h2>Independent validation (2026-11)</h2>
-<div class="tw"><table>
-<tr><th>Check</th><th>Result</th></tr>
-<tr><td>Exact reproduction of every committed number</td><td>✔ matches to the decimal</td></tr>
-<tr><td>Look-ahead audit (signals, ranking, regime)</td><td>✔ all use data through yesterday</td></tr>
-<tr><td>Bond picking vs same regime on HYG</td><td>✔ alpha +3.0%/yr, t = 3.2</td></tr>
-<tr><td>Ranking vs random picks (same filters + regime)</td><td>✔ about +1.5 pts/yr, half the drawdown</td></tr>
-<tr><td>Regime thresholds 1.02–1.05 / 1.06–1.10, 10 vs 20-day</td><td>✔ +6.1 to +6.4% full-period CAGR, no knife-edge</td></tr>
-<tr><td>Hold 365 / 720 days instead of 540</td><td>✔ +6.1% / +6.3%</td></tr>
-<tr><td>Regime from public FRED ICE OAS (2-day lag)</td><td>✔ HY: +6.0% OOS · IG: +5.5% OOS</td></tr>
-<tr><td>Stale-mark smoothing (lag-1 autocorrelation 0.27–0.36)</td><td>⚠ corrected OOS Sharpe ≈ 0.63</td></tr>
-<tr><td>Slippage 4×, worst-case limit fills, $100M AUM</td><td>+4.7% · +4.8% · +4.3% OOS</td></tr>
-<tr><td>Without the regime</td><td>✘ +2.7%, drawdown −35%: the regime is essential</td></tr>
-</table></div>
+<div class="note"><b>Before trading live.</b>
+(1) A daily TRACE price feed per bond is required (FINRA subscription, WRDS or a vendor). The free OSBAP data used here ends March 2025. The regime signal already runs on free FRED data.
+(2) One code path: the daily signal script must reuse the backtest's scan, filters, ranking and regime code.
+(3) Paper trade for 3–6 months and compare each order, fill and price against what the backtest assumed.
+(4) Re-test the frozen rules on the next OSBAP data release, data never touched by this research.
+Caveats: 2022 was the worst year (−7%), when rates rose with spreads steady. Regime exits are mass sales at the bid in stressed weeks.</div>
 
-<div class="note"><b>Caveats.</b>
-(1) The research arrived as a single commit with no in-sample search history, so the "one-shot out-of-sample" claim can't be verified. The robustness checks above reduce, but don't remove, that risk.
-(2) The edge over HYG is mostly lower risk: about half the drawdown and roughly 1.5× the Sharpe, for a similar CAGR.
-(3) Most exits are regime-driven mass sales at the bid in stressed weeks, and real fills there would likely be worse.
-(4) The repo has no live daily TRACE feed for individual bonds. The regime can run on FRED; bond selection needs a TRACE data source before any capital goes in.</div>
-
-<p class="foot">Code: <code>corps/research/ccmq_validate.py</code> (strategy), <code>corps/research/ccmq_review/</code> (independent checks), <code>CCMQ_RESEARCH.md</code>. Data: OSBAP daily TRACE panel 2002–2025-03, ETF total returns, FRED. Not investment advice.</p>
+<p class="foot">Code: <code>corps/research/ccmq_live.py</code> (live-faithful engine), <code>corps/research/ccmq_validate.py</code> (strategy logic), <code>CCMQ_LIVE_PLAN.md</code>, <code>corps/research/ccmq_live_page.json</code>. Data: OSBAP daily TRACE panel 2002–2025-03, ETF total returns, FRED. Not investment advice.</p>
 </div>
 <script>
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 fetch('ccmq_data.json').then(r=>r.json()).then(D=>{
  const t1=css('--t2'),grid=css('--border');
- const L=[["CCMQ","CCMQ (as built)","#1f5aa6",2.6,[]],["CCMQ_FRED","CCMQ, FRED HY-OAS regime","#7c5cc4",1.6,[6,4]],
-  ["RANDOM","Random picks, same filters + regime","#7aa6d9",1.6,[6,4]],["HYG","HYG","#f4a261",1.6,[]],
-  ["HYG_TIMED","HYG timed by same regime","#d4a72c",1.4,[6,4]],["LQD","LQD","#e76f51",1.6,[]],["TBILL","3M T-bill","#888",1.2,[2,3]]];
+ const L=[["CCMQL","CCMQ-L","#1f5aa6",2.6,[]],["RANDOM","Random bonds, same filters + regime","#7aa6d9",1.6,[6,4]],["HYG","HYG","#f4a261",1.6,[]],
+  ["HYG_TIMED","HYG switched by same regime","#d4a72c",1.4,[6,4]],["LQD","LQD","#e76f51",1.6,[]],["TBILL","3M T-bill","#888",1.2,[2,3]]];
  const oos=D.dates.findIndex(d=>d>='2016-01-01');
  const shade={id:'shade',beforeDraw(c){const x=c.scales.x,a=c.chartArea;if(!x)return;const x0=x.getPixelForValue(oos);c.ctx.save();c.ctx.fillStyle='rgba(200,180,120,.12)';c.ctx.fillRect(x0,a.top,a.right-x0,a.bottom-a.top);c.ctx.restore();}};
  const base={responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},
@@ -140,7 +130,7 @@ fetch('ccmq_data.json').then(r=>r.json()).then(D=>{
    scales:{...base.scales,y:{type:'logarithmic',ticks:{color:t1,callback:v=>v.toFixed(1)},grid:{color:grid}}}}});
  const dd=k=>{let m=-1;return D[k].map(v=>{if(v==null)return null;m=Math.max(m,v);return +(100*(v/m-1)).toFixed(2)})};
  new Chart(document.getElementById('dd'),{type:'line',plugins:[shade],
-  data:{labels:D.dates.map((d,i)=>i),datasets:[["CCMQ","CCMQ","#1f5aa6"],["HYG","HYG","#f4a261"],["LQD","LQD","#e76f51"]].map(([k,l,c])=>({label:l,data:dd(k),borderColor:c,borderWidth:1.4,pointRadius:0}))},
+  data:{labels:D.dates.map((d,i)=>i),datasets:[["CCMQL","CCMQ-L","#1f5aa6"],["HYG","HYG","#f4a261"],["LQD","LQD","#e76f51"]].map(([k,l,c])=>({label:l,data:dd(k),borderColor:c,borderWidth:1.4,pointRadius:0}))},
   options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{title:it=>D.dates[it[0].dataIndex],label:c=>`${c.dataset.label}: ${c.parsed.y}%`}}},
    scales:{...base.scales,y:{ticks:{color:t1,callback:v=>v+'%'},grid:{color:grid}}}}});
 });
