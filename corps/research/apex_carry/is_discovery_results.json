@@ -1,0 +1,82 @@
+{
+  "metadata": {
+    "strategy_name": "APEX-CARRY",
+    "selected_is_spec_id": "S5_hold365_full_deploy",
+    "is_window": "2003-01-01 .. 2015-12-31",
+    "is1_window": "2003-01-01 .. 2009-12-31",
+    "is2_window": "2010-01-01 .. 2015-12-31",
+    "oos_firewall_verified": true,
+    "is_bond_count": 35544,
+    "is_causal_candidate_count": 8070014,
+    "is_trading_days": 3273,
+    "rejected_lookahead_sources": [
+      {
+        "source": "dca/research/data/sec/_13f_cusipmap.pkl",
+        "reason": "Constructed from 2024-2025 SEC 13F holdings; mapping pre-2024 corporate issuers through 2024-2025 equity tickers introduces survivorship lookahead."
+      },
+      {
+        "source": "corps/research/live_sim.py line 153 (`if ex is None: continue`)",
+        "reason": "Skips candidate bond entries whenever future p_px dealer-bid prints are missing; replaced in is_live_engine.py with 100% causal entry + stale/gone_mat/gone_par/gone_low disappearance waterfall."
+      },
+      {
+        "source": "corps/data/bond_static.parquet `last_mat` on IS split",
+        "reason": "Static `last_mat` reflects full-panel end date; recomputed on IS strictly from `mat_date - d_is[-1]`."
+      }
+    ]
+  },
+  "is_passive_etf_benchmarks": {
+    "LQD": {"is_cagr": 0.0541, "is_sharpe_m": 0.55, "is_sharpe_a": 0.79, "is_maxdd": -0.215, "is1_cagr": 0.0527, "is1_sharpe_m": 0.34, "is2_cagr": 0.0550, "is2_sharpe_m": 1.01},
+    "HYG": {"is_cagr": 0.0445, "is_sharpe_m": 0.35, "is_sharpe_a": 0.34, "is_maxdd": -0.342, "is1_cagr": 0.0276, "is1_sharpe_m": 0.15, "is2_cagr": 0.0511, "is2_sharpe_m": 0.66},
+    "AGG": {"is_cagr": 0.0409, "is_sharpe_m": 0.72, "is_sharpe_a": 0.82, "is_maxdd": -0.128, "is1_cagr": 0.0451, "is1_sharpe_m": 0.44, "is2_cagr": 0.0365, "is2_sharpe_m": 1.24},
+    "TLT": {"is_cagr": 0.0672, "is_sharpe_m": 0.44, "is_sharpe_a": 0.37, "is_maxdd": -0.266, "is1_cagr": 0.0475, "is1_sharpe_m": 0.20, "is2_cagr": 0.0841, "is2_sharpe_m": 0.66},
+    "IEF": {"is_cagr": 0.0517, "is_sharpe_m": 0.61, "is_sharpe_a": 0.51, "is_maxdd": -0.104, "is1_cagr": 0.0502, "is1_sharpe_m": 0.33, "is2_cagr": 0.0527, "is2_sharpe_m": 0.89},
+    "SHY": {"is_cagr": 0.0223, "is_sharpe_m": 0.71, "is_sharpe_a": 0.48, "is_maxdd": -0.022, "is1_cagr": 0.0392, "is1_sharpe_m": 0.62, "is2_cagr": 0.0082, "is2_sharpe_m": 1.06},
+    "VCSH": {"is_cagr": 0.0302, "is_sharpe_m": 1.62, "is_sharpe_a": 1.27, "is_maxdd": -0.025},
+    "JNK": {"is_cagr": 0.0429, "is_sharpe_m": 0.34, "is_sharpe_a": 0.28, "is_maxdd": -0.385}
+  },
+  "exp1_pillar_progression_K30_impact1.0": [
+    {"id": "P0_random_inst", "bid_cagr": 0.0302, "bid_sh_m": 0.40, "bid_sh_g": 0.33, "bid_dd": -0.1558, "mid_cagr": 0.0304, "mid_sh_m": 0.41, "is1_cagr": 0.0326, "is1_sh_m": 0.19, "is2_cagr": 0.0274, "is2_sh_m": 0.78, "n_trades": 538, "win_rate": 0.809, "exposure": 0.743},
+    {"id": "P1a_naive_raw_ytw", "bid_cagr": -0.0324, "bid_sh_m": -0.21, "bid_sh_g": -0.12, "bid_dd": -0.6461, "mid_cagr": -0.0322, "mid_sh_m": -0.21, "is1_cagr": 0.0024, "is1_sh_m": -0.02, "is2_cagr": -0.0715, "is2_sh_m": -0.54, "n_trades": 517, "win_rate": 0.578, "exposure": 0.797},
+    {"id": "P1b_net_cs_over_vol", "bid_cagr": 0.0171, "bid_sh_m": 0.10, "bid_sh_g": 0.06, "bid_dd": -0.3299, "mid_cagr": 0.0172, "mid_sh_m": 0.10, "is1_cagr": 0.0098, "is1_sh_m": -0.14, "is2_cagr": 0.0257, "is2_sh_m": 0.87, "n_trades": 538, "win_rate": 0.838, "exposure": 0.746},
+    {"id": "P2a_add_mom_filter", "bid_cagr": 0.0309, "bid_sh_m": 0.39, "bid_sh_g": 0.24, "bid_dd": -0.2189, "mid_cagr": 0.0310, "mid_sh_m": 0.40, "is1_cagr": 0.0416, "is1_sh_m": 0.33, "is2_cagr": 0.0186, "is2_sh_m": 0.54, "n_trades": 534, "win_rate": 0.816, "exposure": 0.686},
+    {"id": "P2b_add_iss_complex_rv", "bid_cagr": 0.0258, "bid_sh_m": 0.25, "bid_sh_g": 0.14, "bid_dd": -0.2898, "mid_cagr": 0.0260, "mid_sh_m": 0.25, "is1_cagr": 0.0294, "is1_sh_m": 0.11, "is2_cagr": 0.0216, "is2_sh_m": 0.60, "n_trades": 533, "win_rate": 0.814, "exposure": 0.703},
+    {"id": "P3a_quote_ceil_0.25_no_mom", "bid_cagr": 0.0222, "bid_sh_m": 0.19, "bid_sh_g": 0.12, "bid_dd": -0.3200, "mid_cagr": 0.0222, "mid_sh_m": 0.19, "is1_cagr": 0.0177, "is1_sh_m": -0.05, "is2_cagr": 0.0274, "is2_sh_m": 0.91, "n_trades": 538, "win_rate": 0.842, "exposure": 0.768},
+    {"id": "P3b_quote_ceil_0.25_plus_mom", "bid_cagr": 0.0336, "bid_sh_m": 0.39, "bid_sh_g": 0.26, "bid_dd": -0.2604, "mid_cagr": 0.0338, "mid_sh_m": 0.40, "is1_cagr": 0.0378, "is1_sh_m": 0.23, "is2_cagr": 0.0288, "is2_sh_m": 0.85, "n_trades": 529, "win_rate": 0.819, "exposure": 0.735},
+    {"id": "P4a_hold180_tp0.05", "bid_cagr": 0.0258, "bid_sh_m": 0.24, "bid_sh_g": 0.18, "bid_dd": -0.2521, "mid_cagr": 0.0259, "mid_sh_m": 0.24, "is1_cagr": 0.0234, "is1_sh_m": 0.03, "is2_cagr": 0.0286, "is2_sh_m": 0.73, "n_trades": 944, "win_rate": 0.776, "exposure": 0.767},
+    {"id": "P4b_hold240_tp0.06", "bid_cagr": 0.0244, "bid_sh_m": 0.23, "bid_sh_g": 0.17, "bid_dd": -0.2637, "mid_cagr": 0.0245, "mid_sh_m": 0.24, "is1_cagr": 0.0208, "is1_sh_m": -0.01, "is2_cagr": 0.0287, "is2_sh_m": 0.80, "n_trades": 706, "win_rate": 0.816, "exposure": 0.774},
+    {"id": "P5a_macro_simple_hy", "bid_cagr": 0.0280, "bid_sh_m": 0.33, "bid_sh_g": 0.26, "bid_dd": -0.1769, "mid_cagr": 0.0281, "mid_sh_m": 0.33, "is1_cagr": 0.0312, "is1_sh_m": 0.16, "is2_cagr": 0.0242, "is2_sh_m": 0.63, "n_trades": 720, "win_rate": 0.806, "exposure": 0.751},
+    {"id": "P5b_macro_state_snapback", "bid_cagr": 0.0267, "bid_sh_m": 0.29, "bid_sh_g": 0.23, "bid_dd": -0.1704, "mid_cagr": 0.0268, "mid_sh_m": 0.30, "is1_cagr": 0.0336, "is1_sh_m": 0.20, "is2_cagr": 0.0187, "is2_sh_m": 0.45, "n_trades": 727, "win_rate": 0.798, "exposure": 0.753}
+  ],
+  "exp2_mechanisms_K80_impact0.35": [
+    {"id": "F1_carry_mom_base", "bid_cagr": 0.0461, "bid_sh_m": 0.58, "bid_sh_g": 0.41, "bid_dd": -0.2580, "is1_cagr": 0.0420, "is2_cagr": 0.0508, "n_trades": 1040, "win_rate": 0.824, "exposure": 0.923},
+    {"id": "F2_healthy_dip", "bid_cagr": 0.0426, "bid_sh_m": 0.46, "bid_sh_g": 0.35, "bid_dd": -0.2522, "is1_cagr": 0.0472, "is2_cagr": 0.0374, "n_trades": 1021, "win_rate": 0.788, "exposure": 0.912},
+    {"id": "F3_pull_to_par_disc100", "bid_cagr": 0.0550, "bid_sh_m": 0.61, "bid_sh_g": 0.43, "bid_dd": -0.2492, "is1_cagr": 0.0678, "is2_cagr": 0.0403, "n_trades": 994, "win_rate": 0.807, "exposure": 0.867},
+    {"id": "F4_pull_to_par_disc97", "bid_cagr": 0.0369, "bid_sh_m": 0.35, "bid_sh_g": 0.23, "bid_dd": -0.3122, "is1_cagr": 0.0493, "is2_cagr": 0.0225, "n_trades": 809, "win_rate": 0.740, "exposure": 0.725},
+    {"id": "F5_barbell_carry_dip", "bid_cagr": 0.0445, "bid_sh_m": 0.51, "bid_sh_g": 0.36, "bid_dd": -0.2743, "is1_cagr": 0.0450, "is2_cagr": 0.0438, "n_trades": 1040, "win_rate": 0.815, "exposure": 0.930}
+  ],
+  "exp3_alpha_lab_365d_decile_spreads": [
+    {"signal": "S1_net_ytw", "top10_raw": 0.0519, "top10_ir": 0.271, "top10_win": 0.788, "bot10_raw": 0.0117, "spread": 0.0402},
+    {"signal": "S2_cs_over_vol", "top10_raw": 0.0533, "top10_ir": 0.386, "top10_win": 0.884, "bot10_raw": 0.0276, "spread": 0.0257},
+    {"signal": "S3_sibling_lag_px", "top10_raw": 0.0624, "top10_ir": 0.514, "top10_win": 0.844, "bot10_raw": 0.0466, "spread": 0.0158},
+    {"signal": "S4_sibling_curve_rv", "top10_raw": 0.0479, "top10_ir": 0.344, "top10_win": 0.823, "bot10_raw": 0.0502, "spread": -0.0023},
+    {"signal": "S5_spread_widened_60d", "top10_raw": 0.0384, "top10_ir": 0.250, "top10_win": 0.803, "bot10_raw": 0.0685, "spread": -0.0301, "discovery": "60d spread TIGHTENING (Bot10% dc60) beats widening by +301 bps at 365d!"},
+    {"signal": "S8_macro_catchup", "top10_raw": 0.0632, "top10_ir": 0.492, "top10_win": 0.847, "bot10_raw": 0.0497, "spread": 0.0135},
+    {"signal": "S11_current_yield", "top10_raw": 0.0518, "top10_ir": 0.289, "top10_win": 0.819, "bot10_raw": 0.0144, "spread": 0.0374}
+  ],
+  "exp4_composite_discovery_K60_poscap60": [
+    {"id": "C1_net_carry_only", "bid_cagr": 0.0534, "bid_sh_m": 1.20, "bid_sh_g": 0.85, "bid_dd": -0.1038, "is1_cagr": 0.0573, "is1_sh_m": 0.82, "is2_cagr": 0.0489, "is2_sh_m": 2.12, "n_trades": 1198, "win_rate": 0.904, "exposure": 0.843},
+    {"id": "C2_carry_plus_dcs_tight", "bid_cagr": 0.0478, "bid_sh_m": 0.97, "bid_sh_g": 0.74, "bid_dd": -0.0982, "is1_cagr": 0.0544, "is1_sh_m": 0.71, "is2_cagr": 0.0402, "is2_sh_m": 1.61, "n_trades": 1198, "win_rate": 0.877, "exposure": 0.848},
+    {"id": "C5_add_ask_edge", "bid_cagr": 0.0489, "bid_sh_m": 0.90, "bid_sh_g": 0.66, "bid_dd": -0.1280, "is1_cagr": 0.0538, "is1_sh_m": 0.62, "is2_cagr": 0.0432, "is2_sh_m": 1.64, "n_trades": 1198, "win_rate": 0.862, "exposure": 0.857},
+    {"id": "C6_hold_365d", "bid_cagr": 0.0515, "bid_sh_m": 0.84, "bid_sh_g": 0.70, "bid_dd": -0.1336, "is1_cagr": 0.0485, "is1_sh_m": 0.49, "is2_cagr": 0.0551, "is2_sh_m": 1.42, "n_trades": 832, "win_rate": 0.841, "exposure": 0.873}
+  ],
+  "exp5_final_is_selection_K50_maxpos110": [
+    {"id": "S1_pure_carry_no_reg", "bid_cagr": 0.0487, "bid_sh_m": 0.83, "bid_sh_g": 0.65, "bid_dd": -0.1275, "mid_cagr": 0.0489, "mid_sh_m": 0.84, "is1_cagr": 0.0500, "is1_sh_m": 0.53, "is2_cagr": 0.0472, "is2_sh_m": 1.41, "n_trades": 1277, "win_rate": 0.866, "exposure": 0.999},
+    {"id": "S2_carry_plus_widen_guard", "bid_cagr": 0.0486, "bid_sh_m": 0.83, "bid_sh_g": 0.64, "bid_dd": -0.1355, "mid_cagr": 0.0487, "mid_sh_m": 0.84, "is1_cagr": 0.0467, "is1_sh_m": 0.46, "is2_cagr": 0.0509, "is2_sh_m": 1.58, "n_trades": 1233, "win_rate": 0.869, "exposure": 0.996},
+    {"id": "S3_carry_widen_plus_snapback", "bid_cagr": 0.0558, "bid_sh_m": 0.87, "bid_sh_g": 0.70, "bid_dd": -0.1424, "mid_cagr": 0.0558, "mid_sh_m": 0.88, "is1_cagr": 0.0529, "is1_sh_m": 0.53, "is2_cagr": 0.0591, "is2_sh_m": 1.50, "n_trades": 1204, "win_rate": 0.865, "exposure": 0.991},
+    {"id": "S4_add_tiebreak_alpha_0.20", "bid_cagr": 0.0539, "bid_sh_m": 0.83, "bid_sh_g": 0.66, "bid_dd": -0.1469, "mid_cagr": 0.0541, "mid_sh_m": 0.83, "is1_cagr": 0.0526, "is1_sh_m": 0.52, "is2_cagr": 0.0555, "is2_sh_m": 1.36, "n_trades": 1205, "win_rate": 0.860, "exposure": 0.991},
+    {"id": "S5_hold365_full_deploy", "selected": true, "bid_cagr": 0.0682, "bid_sh_m": 1.14, "bid_sh_g": 0.93, "bid_dd": -0.1313, "mid_cagr": 0.0682, "mid_sh_m": 1.16, "is1_cagr": 0.0677, "is1_sh_m": 0.77, "is2_cagr": 0.0687, "is2_sh_m": 1.89, "n_trades": 976, "win_rate": 0.906, "exposure": 0.998},
+    {"id": "S6_hold365_rpow0.85_higher_cagr", "bid_cagr": 0.0621, "bid_sh_m": 0.92, "bid_sh_g": 0.68, "bid_dd": -0.1803, "mid_cagr": 0.0622, "mid_sh_m": 0.93, "is1_cagr": 0.0588, "is1_sh_m": 0.55, "is2_cagr": 0.0660, "is2_sh_m": 1.81, "n_trades": 964, "win_rate": 0.888, "exposure": 0.998},
+    {"id": "S7_hold365_rpow0.75_higher_cagr", "bid_cagr": 0.0626, "bid_sh_m": 0.89, "bid_sh_g": 0.67, "bid_dd": -0.1964, "mid_cagr": 0.0626, "mid_sh_m": 0.89, "is1_cagr": 0.0600, "is1_sh_m": 0.54, "is2_cagr": 0.0655, "is2_sh_m": 1.83, "n_trades": 960, "win_rate": 0.878, "exposure": 0.998},
+    {"id": "S8_S5_under_STRESS_mode", "bid_cagr": 0.0641, "bid_sh_m": 1.03, "bid_sh_g": 0.85, "bid_dd": -0.1355, "mid_cagr": 0.0642, "mid_sh_m": 1.05, "is1_cagr": 0.0615, "is1_sh_m": 0.65, "is2_cagr": 0.0671, "is2_sh_m": 1.83, "n_trades": 953, "win_rate": 0.900, "exposure": 0.998}
+  ]
+}
