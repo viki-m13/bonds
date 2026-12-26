@@ -11,7 +11,7 @@ VAL = (D("2016-01-01"), D("2025-03-31"))
 
 @njit(cache=True)
 def _sim(d0, d1, dptr, drow, dbase, day, mid, bid, ask, dv, ba, bor, lastday, cpn, iss, score, wt, xsig, m_in, m_out, rf,
-         lev, fsprd, sleeve, overlay, K, maxpos, maxnew, maxhold, minhold, cool, part, h, imp, minfrac, aum0, trow, tret, tinfo):
+         lev0, fsprd, sleeve, overlay, K, maxpos, maxnew, maxhold, minhold, cool, part, h, imp, minfrac, aum0, trow, tret, tinfo, levd, pi):
     nb = len(lastday); T = d1 - d0 + 1
     pob = np.full(nb, -1, np.int64); iss_n = np.zeros(iss.max() + 1, np.int64); cd = np.full(nb, -10**9, np.int64)
     P = maxpos + 5
@@ -19,7 +19,7 @@ def _sim(d0, d1, dptr, drow, dbase, day, mid, bid, ask, dv, ba, bor, lastday, cp
     flag = np.zeros(P, np.int64); cost = np.zeros(P); proc = np.zeros(P); dead = np.zeros(P, np.int64); er = np.zeros(P, np.int64)
     cash = aum0; nav = np.zeros(T); expo = np.zeros(T); npos = np.zeros(T); nt = 0; navp = aum0; turn = 0.0
     for t in range(d0, d1 + 1):
-        ti = t - d0; k = t - dbase
+        ti = t - d0; k = t - dbase; lev = lev0 * levd[k]
         cash += (cash * (rf[k] + sleeve[k]) if cash > 0 else cash * (rf[k] + fsprd / 365.0)) + navp * overlay[k]
         for p in range(P):                                         # coupon + market/time flags (info <= t-1)
             b = pb[p]
@@ -41,7 +41,7 @@ def _sim(d0, d1, dptr, drow, dbase, day, mid, bid, ask, dv, ba, bor, lastday, cp
             if p < 0: continue
             if flag[p] and np.isfinite(bid[r]) and dv[r] > 0:
                 v = dv[r] * 1e6; q = min(par[p] / 100 * bid[r], part * v)
-                px = max(bid[r] - h - imp * np.sqrt(q / v), 0.01); sold = min(par[p], q / bid[r] * 100)
+                px = max(bid[r] + pi * (ba[r] if np.isfinite(ba[r]) else 0.0) - h - imp * np.sqrt(q / v), 0.01); sold = min(par[p], q / bid[r] * 100)
                 got = sold / 100 * (px + acc[p]); cash += got; proc[p] += got; par[p] -= sold; turn += q
                 if par[p] / 100 * bid[r] < 1000: par[p] = min(par[p], 1e-7) if par[p] < 1 else par[p]
             if np.isfinite(bid[r]): mark[p] = bid[r]
@@ -66,7 +66,7 @@ def _sim(d0, d1, dptr, drow, dbase, day, mid, bid, ask, dv, ba, bor, lastday, cp
                 if q < minfrac * tgt:
                     if cash + (lev - 1.0) * navp < minfrac * navp / K: break
                     continue
-                px = ask[r] + h + imp * np.sqrt(q / v)
+                px = ask[r] - pi * (ba[r] if np.isfinite(ba[r]) else 0.0) + h + imp * np.sqrt(q / v)
                 for p in range(P):
                     if pb[p] < 0: break
                 pb[p] = b; pob[b] = p; iss_n[iss[b]] += 1; par[p] = q / px * 100; ed[p] = t; acc[p] = 0; flag[p] = 0; dead[p] = 0; er[p] = r
@@ -103,13 +103,13 @@ class Book:
         """row_score[j] known after row j -> usable at the next row i=j+1 if tradable."""
         s = np.full(len(row_score), np.nan); i = np.flatnonzero(self.ok); s[i] = row_score[self.prev[i]]; return s
     def run(self, score, win, wt=None, xsig=None, m_in=None, m_out=None, lev=1.0, fsprd=0.01, sleeve=None, overlay=None, K=75, maxpos=150, maxnew=5,
-            maxhold=540, minhold=21, cool=30, part=0.2, h=0.125, imp=1.0, minfrac=0.25, aum0=10e6):
+            maxhold=540, minhold=21, cool=30, part=0.2, h=0.125, imp=1.0, minfrac=0.25, aum0=10e6, levd=None, pi=0.0):
         P = self.P; n = len(P["day"]); nd = len(self.days); z = np.zeros(nd)
         trow = np.zeros(60000, np.int64); tret = np.zeros(60000); ti = np.zeros((60000, 2))
         nav, ex, npos, nt, turn = _sim(win[0], win[1], self.dptr, self.drow, self.dbase, P["day"], P["mid"], P["bid"], P["ask"], P["dv"], self.F[:, 10], self.bor,
             self.last, P["cpn"], self.iss, score, np.ones(n, np.float32) if wt is None else wt, np.zeros(n, np.bool_) if xsig is None else xsig,
             np.ones(nd, np.bool_) if m_in is None else m_in, np.zeros(nd, np.bool_) if m_out is None else m_out, self.rf, lev, fsprd,
-            z if sleeve is None else sleeve, z if overlay is None else overlay, K, maxpos, maxnew, maxhold, minhold, cool, part, h, imp, minfrac, aum0, trow, tret, ti)
+            z if sleeve is None else sleeve, z if overlay is None else overlay, K, maxpos, maxnew, maxhold, minhold, cool, part, h, imp, minfrac, aum0, trow, tret, ti, np.ones(nd) if levd is None else levd, pi)
         return dict(day=np.arange(win[0], win[1] + 1), nav=nav, expo=ex, npos=npos, trow=trow[:nt], tret=tret[:nt], tinfo=ti[:nt], turn=turn, rf=self.rf[win[0] - self.dbase:win[1] + 1 - self.dbase])
 
 def stats(r, a=None, b=None):
