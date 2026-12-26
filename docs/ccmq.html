@@ -35,13 +35,14 @@ code{font-size:.85em;background:var(--card);padding:1px 4px;border-radius:3px}
 </head>
 <body>
 <div class="wrap">
-<div class="crumb"><a href="index.html">Strategies</a> · <b>CCMQ-L</b></div>
+<div class="crumb"><a href="index.html">Strategies</a> · <a href="stack.html">STACK</a> · <b>CCMQ-L</b></div>
 <h1>CCMQ-L — corporate bond carry-momentum</h1>
 <p class="sub">The corporate bond strategy we would run live. It holds about 75 U.S. crossover and high-yield bonds that are trending up,
 ranked by yield per unit of volatility, and moves to T-bills when credit spreads widen. Every number below comes from a backtest built to behave like the live book:
 $10M of starting capital, trades capped at 20% of each bond's daily volume, price impact, exits worked over several days, positions valued at the bid,
 and the regime signal taken from public FRED data with a 2-day lag. Rules were chosen on 2003–2015 and checked once on 2016–2025.</p>
 
+<div class="note" style="margin:0 0 14px">Newer research: <a href="stack.html">STACK</a> did better in 2016–2025 backtests, but depends on short-selling costs that have not been confirmed.</div>
 <div class="kpis">
  <div class="kpi"><div class="l">Out-of-sample CAGR</div><div class="v">+5.2%</div><div class="n">2016–2025 · HYG +5.2% · LQD +2.9%</div></div>
  <div class="kpi"><div class="l">OOS Sharpe</div><div class="v">0.54</div><div class="n">stale-price corrected (0.67 raw monthly)</div></div>
