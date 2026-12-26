@@ -1,0 +1,12 @@
+from lab import *; from macro import *
+L = Lab(); B = L.B; dgok = ~((L.dg[L.k] > .3) & (L.mat > 5)); W = (L.cs >= .015) & (L.vol <= .10) & (L.px <= 108) & (L.tr > 0) & (L.mat <= 10) & dgok; cv = L.ytm / np.maximum(L.vol, .01); r10, r5 = tsy(B, "DGS10", 8.0), tsy(B, "DGS5", 4.5)
+off = (~L.reg["m_in"]).astype(float); hv = lambda w: ovl(w * off, r10)
+for w in (.25, .5, .75, 1): L.go(f"WIDE haven {w}", cv, W, overlay=hv(w))
+L.go("WIDE haven via 5y, same duration", cv, W, overlay=ovl(.5 * 8 / 4.5 * off, r5))
+for lv in (1.25, 1.5, 2): L.go(f"WIDE lev {lv} haven .5", cv, W, lev=lv, overlay=hv(.5)); L.go(f"CCMQ lev {lv} haven .5", L.ccmq, L.gate, lev=lv, overlay=hv(.5))
+L.go("WIDE lev 1.5 fin T+2%", cv, W, lev=1.5, fsprd=.02, overlay=hv(.5))
+for lo in (.01, .02, .025): L.go(f"min spread {lo}", cv, W | ((L.cs >= lo) & (L.vol <= .1) & (L.px <= 108) & (L.tr > 0) & (L.mat <= 10) & dgok) if lo < .015 else W & (L.cs >= lo), overlay=hv(.5))
+L.go("trend>1%", cv, W & (L.tr > .01), overlay=hv(.5)); L.go("trend>-1%", cv, (L.cs >= .015) & (L.vol <= .10) & (L.px <= 108) & (L.tr > -.01) & (L.mat <= 10) & dgok, overlay=hv(.5))
+q = L.rk(np.where(W, cv, np.nan)); L.go("prefer young bonds", q - .5 * L.r["age"], W, overlay=hv(.5)); L.go("spread/vol instead of yield/vol", L.cs / np.maximum(L.vol, .01), W, overlay=hv(.5))
+L.go("spread/(vol+dur) ", L.cs / (np.maximum(L.vol, .005) + .0015 * L.dur), W, overlay=hv(.5)); L.go("no maturity cap on rates", cv, (L.cs >= .015) & (L.vol <= .10) & (L.px <= 108) & (L.tr > 0) & (L.mat <= 10), overlay=hv(.5))
+print("trials", L.nt)
