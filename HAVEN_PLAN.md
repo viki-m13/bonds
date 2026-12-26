@@ -31,3 +31,40 @@ vs +3.7%/yr always long.
 ## Decision rule
 HAVEN replaces CCMQ-L only if, on 2016-2025Q1 in the same engine, it has a higher stale-price-corrected Sharpe AND a
 drawdown no worse. Holdout is reported whatever it shows. No changes after this commit.
+
+---
+# Results (added after the frozen runs; nothing above was changed)
+
+All rows: same engine, $10M, bid marks. "Sharpe c." is corrected for stale prices.
+
+| | IS 2003-15 | 2016-2025Q1 | **Holdout 2025-04..11 (total)** | 2016-2025-11 |
+|---|---|---|---|---|
+| HAVEN | +8.5% / 1.27 / -5% | **+6.3% / 0.81 / -10.5%** | **+3.9%** / DD -2.2% | +6.3% / 0.82 / -10.5% |
+| HAVEN-1.5 | +10.7% / 1.08 / -7% | +7.7% / 0.75 / -14.8% | +4.0% / DD -2.2% | +7.6% / 0.75 / -14.8% |
+| HAVEN without the haven leg | +6.7% / 0.84 / -6% | +6.1% / 0.83 / -8.5% | +4.4% / DD -0.8% | +6.1% / 0.84 / -8.5% |
+| CCMQ-L | +7.5% / 0.89 / -9% | +5.2% / 0.55 / -11.3% | **+6.6%** / DD -0.9% | +5.6% / 0.60 / -11.3% |
+| HYG | | +5.1% / 0.44 / -22% | +6.7% / DD -3.9% | |
+| T-bills | | +2.1% | +2.8% | |
+
+(CAGR / Sharpe c. / max drawdown, except the holdout column.)
+
+**Decision rule: passed** (0.81 vs 0.55, drawdown -10.5% vs -11.3%; block bootstrap P = 0.98, not adjusted for the search).
+**Holdout: failed to confirm.** HAVEN trailed CCMQ-L by 2.6 points in 8 months (monthly t = -1.9) and trailed HYG. In
+2016-2025Q1 it lagged CCMQ-L by that much in about 8% of 8-month windows, so this is unusual but not decisive.
+
+What each piece did:
+* **Broader, safer book** (spread from 1.5% instead of 3%, ranked by yield/volatility): the durable gain in 2016-2025Q1.
+  Random picks from the same universe: +3.3%, Sharpe c. 0.20 (best of 20 seeds 0.27).
+* **Haven leg**: worked 1986-2002 and 2003-2015, then added little. 2016-2025Q1: +0.3 pt CAGR, no Sharpe gain, deeper
+  drawdown; +0.7%/yr per unit notional, not distinguishable from randomly shifted timing (p = 0.28). Lost money in the
+  holdout: April 2025 pushed rates and spreads up together, as in 2022.
+* **Leverage** raises CAGR, not Sharpe, and did nothing in the holdout.
+
+Stress, 2016-2025Q1: impact 2x +5.6% / 0.62; every buy at its limit +5.7% / 0.68; $50M +5.4% / 0.61; $100M +4.6% / 0.50.
+
+**Status: do not switch yet.** Paper-trade HAVEN beside CCMQ-L. Dropping the haven leg looks better after 2015, but that is
+hindsight: it needs its own test on data after 2025-11.
+
+Reproduce: download the two daily parquet parts from openbondassetpricing.com/data, put `corps/data/french_ff30_daily.zip` at
+`$V3_CACHE/../ff30.zip`, then `build_flat.py`, `feats.py`, `feats2.py`, `final.py val`, `final.py holdout`, `post.py`.
+New months are committed as `corps/data/osbap2026_new_2025-04_2025-11.parquet`.
