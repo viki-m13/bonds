@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STACK Corporate Bonds</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+:root{--bg:#ffffff;--card:#f6f7f9;--t1:#1a1a2e;--t2:#4a4a68;--t3:#8888a0;--border:#e2e4e8;--accent:#1f5aa6;--red:#d1344b;--warn:#b45309;--warnbg:rgba(180,83,9,.08)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111318;--card:#1b1e25;--t1:#e8e9ee;--t2:#b4b6c4;--t3:#80839a;--border:#2c303a;--accent:#6ea8ff;--red:#ff6b81;--warn:#f0b35a;--warnbg:rgba(240,179,90,.10)}}
+:root[data-theme="dark"]{--bg:#111318;--card:#1b1e25;--t1:#e8e9ee;--t2:#b4b6c4;--t3:#80839a;--border:#2c303a;--accent:#6ea8ff;--red:#ff6b81;--warn:#f0b35a;--warnbg:rgba(240,179,90,.10)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--t1);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.55;font-size:15px}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+.crumb{font-size:.8rem;color:var(--t3);margin-bottom:10px}.crumb a{color:var(--accent);text-decoration:none}
+h1{font-size:1.7rem;letter-spacing:-.5px}
+.sub{color:var(--t2);margin:4px 0 18px;max-width:75ch}
+h2{font-size:1.05rem;margin:28px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.kpi{background:var(--card);border-radius:8px;padding:12px}
+.kpi .v{font-size:1.45rem;font-weight:750}.kpi .l{font-size:.72rem;color:var(--t3);text-transform:uppercase;letter-spacing:.5px}.kpi .n{font-size:.75rem;color:var(--t2)}
+.chart{background:var(--card);border-radius:8px;padding:10px;margin-top:8px}.chart.big{height:420px}.chart.small{height:200px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:6px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap}
+th{color:var(--t2);font-weight:600;background:var(--card)}td:first-child,th:first-child{text-align:left;white-space:normal}
+tr.hl td{font-weight:650}.neg{color:var(--red)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media (max-width:700px){.two{grid-template-columns:1fr}}
+.note{background:var(--warnbg);border-left:3px solid var(--warn);padding:10px 12px;border-radius:4px;font-size:.88rem;margin-top:10px}
+ul,ol{padding-left:20px}li{margin:4px 0}
+code{font-size:.85em;background:var(--card);padding:1px 4px;border-radius:3px}
+.small{font-size:.8rem;color:var(--t3);margin-top:6px}
+.foot{margin-top:30px;font-size:.78rem;color:var(--t3)}
+
+.warnbox{background:var(--warnbg);border:1px solid var(--warn);border-radius:8px;padding:14px 16px;margin:16px 0}.warnbox b.h{display:block;margin-bottom:4px}.warnbox li{margin:5px 0}.chart.mid{height:300px}.wrapcell td{white-space:normal}td.w{white-space:normal;text-align:left;min-width:220px}p{max-width:80ch}.lead{margin:8px 0}.foot a,.note a{color:var(--accent)}</style>
+</head>
+<body>
+<div class="wrap">
+<div class="crumb"><a href="index.html">Strategies</a> · <b>STACK</b> · <a href="ccmq.html">CCMQ-L</a></div>
+<h1>STACK: corporate bonds plus a fund-discount trade</h1>
+<p class="sub">Two sources of return in one account. The core is a book of about 75 individual U.S. corporate bonds that moves to safety when credit weakens. On top sits a market-neutral trade in listed bond funds, which buys the ones trading unusually cheap against what they hold and shorts the unusually expensive ones. All figures are backtests. Nothing here has been traded.</p>
+<div class="kpis">
+<div class="kpi"><div class="l">CAGR 2016 to Nov 2025</div><div class="v">+12.2%</div><div class="n">CCMQ-L +5.6% · HYG +5.4%</div></div>
+<div class="kpi"><div class="l">Sharpe</div><div class="v">1.71</div><div class="n">1.41 corrected for stale bond prices</div></div>
+<div class="kpi"><div class="l">Max drawdown</div><div class="v">−5.5%</div><div class="n">CCMQ-L −11.3% · HYG −22.0%</div></div>
+<div class="kpi"><div class="l">2025 (11 months)</div><div class="v">+3.9%</div><div class="n">same as T-bills · HYG +8.1%</div></div>
+</div>
+<div class="warnbox"><b class="h">Research result, not ready for money</b><ul>
+<li><b>Borrow costs are assumed.</b> The backtest charges 5% a year to short funds. At 10%, the fund trade earned 3.4% a year in 2016–2024 instead of 8.4%, and lost money in 2025–26.</li>
+<li><b>The newest data is weak.</b> The fund trade made +2.7% a year in 2025–26, within the range of random picks.</li>
+<li><b>It is small.</b> A typical fund trades about $1M a day. Plausible at $1–5M, doubtful at $10M, not workable at $50M.</li>
+<li><b>Rough planning guess: +7–9% a year, Sharpe near 1.</b> That is a judgment (about half the backtest's edge), not a calculation.</li></ul></div>
+
+<h2>Growth of $1, 2016 to November 2025</h2>
+<p class="lead">These years were not used to choose STACK's rules. Shaded: 2025, opened last.</p>
+<div class="chart big"><canvas id="oos"></canvas></div>
+<h2>Drawdowns, 2016 to November 2025</h2><div class="chart small"><canvas id="dd"></canvas></div>
+<h2>Growth of $1, 2003 to 2015</h2>
+<p class="lead">The rules were chosen on this period, so expect it to flatter. HYG starts in April 2007 and joins at CCMQ-L's level.</p>
+<div class="chart mid"><canvas id="is"></canvas></div>
+
+<h2>Results</h2><div class="tw"><table>
+<tr><th>2016 to Nov 2025, $10M, after costs</th><th>CAGR</th><th>Sharpe</th><th>Sharpe, corrected</th><th>Max drawdown</th><th>2025 only</th></tr>
+<tr class="hl"><td>STACK</td><td>+12.2%</td><td>1.71</td><td>1.41</td><td>−5.5%</td><td>+3.9%</td></tr>
+<tr><td>STACK-1x (no added leverage)</td><td>+10.1%</td><td>1.72</td><td>1.58</td><td>−4.7%</td><td>+4.0%</td></tr>
+<tr><td>CCMQ-L</td><td>+5.6%</td><td>0.74</td><td>0.60</td><td>−11.3%</td><td>+6.0%</td></tr>
+<tr><td>HYG</td><td>+5.4%</td><td>0.45</td><td></td><td>−22.0%</td><td>+8.1%</td></tr></table></div>
+<p class="small">"Corrected" removes the smoothing that comes from bonds not trading every day. In 2003–2015, STACK made +15.9% a year, Sharpe 1.76, drawdown −8.8%. CCMQ-L differs slightly from its own page because this uses a newer data release and a second, independently written engine.</p>
+<div class="note"><b>These rows include one change made after testing.</b> The locked version rebalances funds once a week and made +13.4% a year (Sharpe 1.94, drawdown −4.9%) from 2016 to March 2025, and +3.7% in 2025. The version above trades a fifth of the funds each day, because results turned out to depend partly on which weekday was used.</div>
+
+<h2>How it works</h2><div class="tw"><table class="wrapcell">
+<tr><th>Part</th><th style="text-align:left">Rule</th></tr>
+<tr><td><b>1. Bond book</b></td><td class="w">Bonds with 2–10 years left, priced 60–108, credit spread 1.5–20%, trading regularly and above their 60-day median price. Ranked by yield divided by price volatility. Up to 5 buys a day, 75 target positions, one bond per company, held up to 540 days.</td></tr>
+<tr><td><b>2. Credit switch</b></td><td class="w">Compares the 10-day and 120-day averages of the high-yield spread (FRED, 2-day lag). Above 1.03: stop buying. Above 1.08: sell all bonds.</td></tr>
+<tr><td><b>3. Timed leverage</b></td><td class="w">Holds 2× bonds only while the high-yield spread is above 5% and falling. Otherwise 1×. Borrowing costs T-bills + 1%.</td></tr>
+<tr><td><b>4. Treasury haven</b></td><td class="w">While the switch reads above 1.03, holds 10-year Treasury futures worth half the account.</td></tr>
+<tr><td><b>5. Fund trade</b></td><td class="w">About 134 closed-end bond funds. Measures how far each fund's discount is below its own one-year norm, relative to similar funds. Buys the 20 cheapest and shorts the 20 richest, at 50% of the account each side. Uses yesterday's close and trades at today's.</td></tr>
+<tr><td><b>Costs</b></td><td class="w">Bonds: the customer price plus 1/8 point plus price impact, at most 20% of a day's volume, valued at the bid. Funds: 0.20% per trade, 5% a year to borrow, 0.3% financing.</td></tr></table></div>
+
+<h2>The fund trade on its own</h2>
+<p class="lead">This is where most of the improvement comes from. It moves independently of the bond book, but pays in bursts: strong in 2008–09 and 2020–23, flat in 2014–19 and 2024–25. Returns are above cash, per dollar long and dollar short.</p>
+<div class="chart mid"><canvas id="sl"></canvas></div>
+<div class="tw"><table><tr><th>Locked version</th><th>2016–2024: per year</th><th>Sharpe</th><th>2025–26: per year</th><th>Sharpe</th></tr>
+<tr class="hl"><td>Base case</td><td>+8.4%</td><td>1.32</td><td>+2.7%</td><td>0.59</td></tr>
+<tr><td>Trading cost 0.40% instead of 0.20%</td><td>+4.2%</td><td>0.67</td><td class="neg">−1.2%</td><td class="neg">−0.27</td></tr>
+<tr><td>Borrow fee 10% instead of 5%</td><td>+3.4%</td><td>0.54</td><td class="neg">−2.2%</td><td class="neg">−0.48</td></tr>
+<tr><td>One day later</td><td>+5.5%</td><td>0.99</td><td>+1.9%</td><td>0.41</td></tr>
+<tr><td>Random picks, best of 40 (no borrow fee)</td><td></td><td>0.51</td><td></td><td>1.31</td></tr></table></div>
+
+<h2>Return by year</h2><div class="tw"><table id="yr"></table></div>
+<p class="small">2025 runs to 28 November, except the fund trade. 2026 (fund trade only) runs to 23 December. Years through 2015 were used to choose the rules. The fund trade starts trading once enough funds have data, in late 2004.</p>
+
+<h2>How it was tested</h2><ul>
+<li><b>Rules locked first.</b> They were chosen on 2003–2015 and committed to the repository before the fund trade or the combination was run on any later date.</li>
+<li><b>It passed the test set in advance:</b> fund-trade Sharpe above 0.5 in 2016–2024, better than 95% of random picks, still positive at double trading cost, and positive in 2025–26. The last part passed only narrowly.</li>
+<li><b>2016–2025 is not fully clean for the bond part.</b> Earlier strategies here had already been tested on those years.</li>
+<li><b>Many ideas were tried:</b> about 145 in-sample trials in this round, 110 in the one before. That search makes the 2003–2015 results look better than they should.</li>
+<li><b>Bad data was found and removed.</b> Yahoo shows false dividends for one fund (DHY). A rule now drops any fund showing a yield above 25%, which removes seven.</li>
+<li><b>The fund result is not a data quirk.</b> The 2016–2024 result holds up when ignoring dividends, dropping 17 funds with odd NAV jumps, or dropping the five best contributors.</li>
+<li><b>Weekday luck was measured.</b> Starting on any of five days made money in 2016–2024 (+7.3% to +8.6% a year) and 2025–26 (+1.7% to +4.9%).</li>
+<li><b>Known gap:</b> funds that closed and vanished from Yahoo are missing. The direction of that bias is unclear.</li></ul>
+
+<h2>What didn't work</h2><ul>
+<li>Trading single bonds quickly, like stocks: a 20-day version lost 3% a year after costs.</li>
+<li>Machine-learned rankings: failed even on past data.</li>
+<li>Industry stock momentum: predicts bond returns, but didn't improve the portfolio.</li>
+<li>Trend-following futures on top: more return, lower Sharpe.</li>
+<li>Stop-losses, hedging interest rates, volatility-based switches: no improvement.</li></ul>
+
+<h2>Before real money</h2><ol>
+<li>Get actual borrow fees and share availability from a broker for the roughly 40 funds shorted most often.</li>
+<li>Paper trade the fund side. It needs only free daily prices and NAVs, so it can start now.</li>
+<li>Get a daily TRACE price feed for the bond side. The free data is released about once a year.</li>
+<li>Compare 3–6 months of paper fills with what the backtest assumed.</li></ol>
+<p class="foot">Full write-ups: <a href="https://github.com/viki-m13/bonds/blob/main/STACK_PLAN.md">STACK_PLAN.md</a> and <a href="https://github.com/viki-m13/bonds/blob/main/HAVEN_PLAN.md">HAVEN_PLAN.md</a>. Code: <a href="https://github.com/viki-m13/bonds/tree/main/corps/research/v3">corps/research/v3</a>. Data: OSBAP 2026 TRACE release, FRED, Yahoo Finance. Hypothetical results; not investment advice.</p>
+</div>
+<script>
+const v=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const C={"STACK":"#8a4fd3","STACK-1x":"#1a9c93","CCMQ-L":"#3f7fd6","HYG":"#e08a3c","Fund sleeve":"#8a4fd3"};
+fetch('stack_data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(D=>{
+ const t=v('--t2'),g=v('--border');
+ const shade=d=>({id:'s',beforeDraw(c){const i=d.findIndex(x=>x>='2025-01-01');if(i<0)return;const a=c.chartArea,x=c.scales.x.getPixelForValue(i);c.ctx.save();c.ctx.fillStyle='rgba(200,180,120,.18)';c.ctx.fillRect(x,a.top,a.right-x,a.bottom-a.top);c.ctx.restore()}});
+ const draw=(id,d,S,fmt,log)=>new Chart(document.getElementById(id),{type:'line',plugins:[shade(d)],data:{labels:d,datasets:Object.entries(S).map(([k,y])=>({label:k==='Fund sleeve'?'Fund trade':k,data:y,borderColor:C[k],borderWidth:k==='STACK'||k==='Fund sleeve'?2.4:1.5,pointRadius:0}))},
+  options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},plugins:{legend:{labels:{color:t,boxWidth:16,font:{size:12}}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+fmt(c.parsed.y)}}},
+  scales:{x:{afterBuildTicks:a=>{const y=d.map((x,i)=>i).filter(i=>i>0&&d[i].slice(0,4)!==d[i-1].slice(0,4)),k=Math.ceil(y.length/(a.chart.width<500?5:12));a.ticks=y.filter((_,j)=>j%k===0).map(value=>({value}))},ticks:{color:t,maxRotation:0,autoSkip:false,callback:i=>d[i].slice(0,4)},grid:{color:g}},y:{type:log?'logarithmic':'linear',ticks:{color:t,callback:fmt},grid:{color:g}}}}});
+ const ser=o=>Object.fromEntries(Object.entries(o).filter(([k])=>k!=='d')),usd=x=>'$'+(+x).toFixed(2),ch=D.charts;
+ draw('oos',ch.oos.d,ser(ch.oos),usd);draw('is',ch.is.d,ser(ch.is),usd);draw('sl',ch.sleeve.d,ser(ch.sleeve),usd);
+ const dd=y=>{let m=0;return y.map(x=>{m=Math.max(m,x);return +(100*(x/m-1)).toFixed(2)})};
+ draw('dd',ch.oos.d,Object.fromEntries(['STACK','CCMQ-L','HYG'].map(k=>[k,dd(ch.oos[k])])),x=>(+x).toFixed(0)+'%');
+ const K=["STACK","STACK-1x","CCMQ-L","HYG","Fund sleeve"],f=x=>x==null?'<td></td>':`<td class="${x<0?'neg':''}">${x<0?'−':'+'}${Math.abs(x).toFixed(1)}%</td>`;let h='<tr><th>Year</th>'+K.map(k=>`<th>${k==='Fund sleeve'?'Fund trade':k}</th>`).join('')+'</tr>';
+ for(let y=2026;y>=2003;y--)h+=`<tr><td>${y}</td>${K.map(k=>f(D.years[k][y])).join('')}</tr>`;document.getElementById('yr').innerHTML=h;
+}).catch(()=>document.querySelectorAll('.chart').forEach(e=>e.textContent='Chart data did not load. Reload the page to try again.'));
+</script>
+</body>
+</html>
